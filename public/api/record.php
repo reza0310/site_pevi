@@ -7,7 +7,6 @@
 $ROOT = dirname(__DIR__, 2);
 $storage_dir = $ROOT . '/requests/';
 
-
 // Créer le dossier s'il n'existe pas
 if (!is_dir($storage_dir)) {
     //echo("Storage dir do not exist, creating it\n");
