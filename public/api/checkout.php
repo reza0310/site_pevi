@@ -1,33 +1,19 @@
 <?php
 
-function raw_error($http_code = 400) {
-    http_response_code($http_code);
-    exit();
-}
-
-function error($msg, $http_code = 400) {
-    header('Content-Type: application/json; charset=utf-8');
-    echo(json_encode([
-        'error' => [
-            'message' => $msg
-        ]
-    ]));
-    raw_error($http_code);
-}
-
-//raw_error(404); // FIXME: Temporary disable this page because it's not yet finished
-
 $ROOT = dirname(__DIR__, 2);
 
-include $ROOT.'includes/http.php';
-include $ROOT.'includes/db.php';
-include $ROOT.'includes/order_manager.php';
-include $ROOT.'includes/product_manager.php';
-include $ROOT.'includes/systempay.php';
-include $ROOT.'includes/validation.php';
+require_once $ROOT.'/includes/utils.php';
+require_once $ROOT.'/includes/http.php';
+require_once $ROOT.'/includes/db.php';
+require_once $ROOT.'/includes/order_manager.php';
+require_once $ROOT.'/includes/product_manager.php';
+require_once $ROOT.'/includes/systempay.php';
+require_once $ROOT.'/includes/validate.php';
 
-include $ROOT.'config/config.php';
-include $ROOT.'config/creds.php';
+require_once $ROOT.'/config/config.php';
+require_once $ROOT.'/config/creds.php';
+
+//raw_error(404); // FIXME: Temporary disable this page because it's not yet finished
 
 // Check HTTP request type
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -54,9 +40,9 @@ $product_manager = new ProductManager($db);
 // Validate order data
 
 try {
-    validate_order($data, $order_manager);
+    validate_order($data, $product_manager);
 } catch (ValidationException $e) {
-    error($e->getMessage());
+    json_error($e->getMessage());
 }
 
 // Create order in database

@@ -183,7 +183,7 @@ class Basket {
         // 1. Récupération de l'adresse de livraison
         const civLivraison = form_data.get('shipping-civil-status') === 'FEMALE' ? 'Mme' : 'M.';
         const paysLivraison = form_data.get('shipping-country');
-        const voieLivraison = form_data.get('shipping-street') || form_data.get('shipping-additional-street');
+        const voieLivraison = form_data.get('shipping-street') || form_data.get('shipping-alternative-street');
 
         this.summary_shipping_addr_elem.innerHTML = `
             <strong>${civLivraison} ${form_data.get('shipping-given-name')} ${form_data.get('shipping-family-name')}</strong><br>
@@ -199,7 +199,7 @@ class Basket {
         } else {
             const civFacturation = form_data.get('billing-civil-status') === 'FEMALE' ? 'Mme' : 'M.';
             const paysFacturation = form_data.get('billing-country');
-            const voieFacturation = form_data.get('billing-street') || form_data.get('billing-additional-street');
+            const voieFacturation = form_data.get('billing-street') || form_data.get('billing-alternative-street');
 
             this.summary_billing_addr_elem.innerHTML = `
                 <strong>${civFacturation} ${form_data.get('billing-given-name')} ${form_data.get('billing-family-name')}</strong><br>

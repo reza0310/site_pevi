@@ -85,7 +85,7 @@ class ProductManager
     /**
      * Retrieves a product stock.
      */
-    public function get_product_stock_and_price(int $product_id): int
+    public function get_product_stock_and_price(int $product_id): array
     {
         $sql = "SELECT stock, state, price_unit, price_amount FROM products WHERE id = :id";
 

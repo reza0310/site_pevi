@@ -28,14 +28,14 @@ class OrderStatus {
     const DELIVERED = 'delivered';
 
     const ALL = [
-        WAITING,
-        ACCEPTED,
-        REFUSED,
-        PENDING,
-        CANCELLED,
-        SHIPPED,
-        REFUNDED,
-        DELIVERED,
+        OrderStatus::WAITING,
+        OrderStatus::ACCEPTED,
+        OrderStatus::REFUSED,
+        OrderStatus::PENDING,
+        OrderStatus::CANCELLED,
+        OrderStatus::SHIPPED,
+        OrderStatus::REFUNDED,
+        OrderStatus::DELIVERED,
     ];
 }
 
@@ -47,10 +47,10 @@ class ProductState {
     const DISCONTINUED = 'discontinued';
 
     const ALL = [
-        ACTIVE,
-        OUT_OF_STOCK,
-        UNAVAILABLE,
-        DISCONTINUED,
+        ProductState::ACTIVE,
+        ProductState::OUT_OF_STOCK,
+        ProductState::UNAVAILABLE,
+        ProductState::DISCONTINUED,
     ];
 }
 
@@ -59,8 +59,20 @@ class PaymentMethod {
     const TRANSACTION = 'transaction';
 
     const ALL = [
-        SYSTEMPAY,
-        TRANSACTION,
+        PaymentMethod::SYSTEMPAY,
+        PaymentMethod::TRANSACTION,
+    ];
+}
+
+class Roles {
+    const ADMIN = 'admin';
+    const MOD = 'mod';
+    const VIEW = 'view';
+
+    const ALL = [
+        Roles::ADMIN,
+        Roles::MOD,
+        Roles::VIEW,
     ];
 }
 
@@ -103,11 +115,11 @@ class Database
         $sqlProducts = "
         CREATE TABLE IF NOT EXISTS products (
             id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-            price_unit ENUM(".list_to_sql_enum(MONETARY_UNITS).") NOT NULL DEFAULT '".DEFAULT_MONETARY_UNIT."',
+            price_unit ENUM(" . Database::list_to_sql_enum(MONETARY_UNITS) . ") NOT NULL DEFAULT '" . DEFAULT_MONETARY_UNIT . "',
             price_amount BIGINT NOT NULL,
             discount_amount BIGINT NULL,
             stock BIGINT NOT NULL DEFAULT 0,
-            state ENUM(".list_to_sql_enum(ProductState::ALL).") NOT NULL DEFAULT '".ProductState::ACTIVE."',
+            state ENUM(" . Database::list_to_sql_enum(ProductState::ALL) . ") NOT NULL DEFAULT '" . ProductState::ACTIVE . "',
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
         ";
@@ -116,9 +128,9 @@ class Database
         $sqlOrders = "
         CREATE TABLE IF NOT EXISTS orders (
             id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-            price_unit ENUM(".list_to_sql_enum(MONETARY_UNITS).") NOT NULL DEFAULT '".DEFAULT_MONETARY_UNIT."',
+            price_unit ENUM(" . Database::list_to_sql_enum(MONETARY_UNITS) . ") NOT NULL DEFAULT '" . DEFAULT_MONETARY_UNIT . "',
             price_amount BIGINT NOT NULL,
-            state ENUM(".list_to_sql_enum(OrderStatus::ALL).") NOT NULL DEFAULT '".OrderStatus::PENDING."',
+            state ENUM(" . Database::list_to_sql_enum(OrderStatus::ALL) . ") NOT NULL DEFAULT '" . OrderStatus::PENDING . "',
             ordered_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
             delivered_at DATETIME NULL
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -137,9 +149,20 @@ class Database
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
         ";
 
+        // Admin accounts table
+        $sqlAdminAccounts = "
+        CREATE TABLE IF NOT EXISTS accounts (
+            id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            login VARCHAR(100) NOT NULL,
+            hash CHAR(60) NOT NULL,
+            role ENUM(" . Database::list_to_sql_enum(Roles::ALL) . ") NOT NULL DEFAULT '" . Roles::VIEW . "'
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+        ";
+
         $this->pdo->exec($sqlProducts);
         $this->pdo->exec($sqlOrders);
         $this->pdo->exec($sqlOrderItems);
+        $this->pdo->exec($sqlAdminAccounts);
     }
 }
 

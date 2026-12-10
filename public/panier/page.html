@@ -54,7 +54,7 @@
                 <div layout="horizontal">
                     <fieldset>
                         <legend>Civilité *</legend>
-                        <table>
+                        <table style="width: 20%;">
                             <tbody>
                                 <tr>
                                     <td class="civil-status-choice-lbl"><label for="shipping-civil-status"><span>Madame</span></label></td>
@@ -76,7 +76,6 @@
                 <input id="shipping-family-name" autocomplete="family-name" maxlength="50" name="shipping-family-name" type="text" required>
 
                 <label for="shipping-country">Pays / Territoire *</label>
-                <br>
                 <select id="shipping-country" name="shipping-country" autocomplete="country-name" required>
                     <option value="FR">France - Métropole</option>
                     <option value="GP">France - Guadeloupe</option>
@@ -117,13 +116,15 @@
                 <label for="shipping-city">Ville *</label>
                 <input id="shipping-city" autocomplete="address-level2" maxlength="45" name="shipping-city" type="text" required>
 
-                <p aria-live="polite">Veuillez saisir le champ "libellé de voie", ou le champ "lieu-dit ou boîte postale"</p>
+                <fieldset>
+                    <legend>Veuillez saisir le champ "libellé de voie", ou le champ "lieu-dit ou boîte postale"</legend>
 
-                <label for="shipping-street">Numéro et libellé de voie *</label>
-                <input id="shipping-street" autocomplete="address-line1" maxlength="60" name="shipping-street" type="text">
+                    <label for="shipping-street">Numéro et libellé de voie *</label>
+                    <input id="shipping-street" autocomplete="address-line1" maxlength="60" name="shipping-street" type="text">
 
-                <label for="shipping-additional-street">Lieu-dit ou boîte postale *</label>
-                <input id="shipping-additional-street" autocomplete="off" maxlength="38" name="shipping-additional-street" type="text">
+                    <label for="shipping-alternative-street">Lieu-dit ou boîte postale *</label>
+                    <input id="shipping-alternative-street" autocomplete="off" maxlength="38" name="shipping-alternative-street" type="text">
+                </fieldset>
 
                 <br><br>
                 <fieldset>
@@ -148,7 +149,7 @@
                     <div layout="horizontal">
                         <fieldset>
                             <legend>Civilité *</legend>
-                            <table>
+                            <table style="width: 20%;">
                                 <tbody>
                                     <tr>
                                         <td class="civil-status-choice-lbl"><label for="billing-civil-status"><span>Madame</span></label></td>
@@ -170,7 +171,6 @@
                     <input id="billing-family-name" autocomplete="family-name" maxlength="50" name="billing-family-name" id="billing-family-name" type="text" required>
 
                     <label for="billing-country">Pays / Territoire *</label>
-                    <br>
                     <select id="billing-country" name="billing-country" autocomplete="country-name" required>
                         <option value="FR">France - Métropole</option>
                         <option value="GP">France - Guadeloupe</option>
@@ -211,13 +211,16 @@
                     <label for="billing-city">Ville *</label>
                     <input id="billing-city" autocomplete="address-level2" maxlength="45" name="billing-city" type="text" required>
 
-                    <p aria-live="polite">Veuillez saisir le champ "libellé de voie", ou le champ "lieu-dit ou boîte postale"</p>
 
-                    <label for="billing-street">Numéro et libellé de voie *</label>
-                    <input id="billing-street" autocomplete="address-line1" maxlength="60" name="billing-street" type="text">
+                    <fieldset>
+                        <legend>Veuillez saisir le champ "libellé de voie", ou le champ "lieu-dit ou boîte postale"</legend>
 
-                    <label for="billing-additional-street">Lieu-dit ou boîte postale *</label>
-                    <input id="billing-additional-street" autocomplete="off" maxlength="38" name="billing-additional-street" type="text">
+                        <label for="billing-street">Numéro et libellé de voie *</label>
+                        <input id="billing-street" autocomplete="address-line1" maxlength="60" name="billing-street" type="text">
+
+                        <label for="billing-alternative-street">Lieu-dit ou boîte postale *</label>
+                        <input id="billing-alternative-street" autocomplete="off" maxlength="38" name="billing-alternative-street" type="text">
+                    </fieldset>
 
                     <br><br>
                     <fieldset>
@@ -237,13 +240,13 @@
             <label for="follow-phone">
                 <span>Numéro de téléphone avec indicateur pays</span>
             </label>
-            <input autocomplete="tel" maxlength="20" name="follow-phone" type="tel" inputmode="decimal">
-            <p>Le format attendu doit comporter l'indicateur puis 9 chiffres. Exemple : +336 12 34 56 78</p>
+            <input autocomplete="tel" maxlength="20" name="follow-phone" type="tel" inputmode="decimal" placeholder="Exemple : +336 12 34 56 78">
+            <small>Le format attendu doit comporter l'indicateur puis 9 chiffres.</small>
             <label for="follow-email">
                 <span>Email du destinataire</span>
             </label>
-            <input autocomplete="email" maxlength="128" name="follow-email" type="text">
-            <p>Le format attendu doit être email@mail.com.</p>
+            <input autocomplete="email" maxlength="128" name="follow-email" type="text" placeholder="email@mail.com">
+            <small>Le format attendu doit être email@mail.com.</small>
         </fieldset>
 
         <button type="submit" class="btn checkout-form-submit-btn">Procéder au paiement</button>

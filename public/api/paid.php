@@ -4,15 +4,15 @@ exit(404); // FIXME: Temporary disable this page because it's not yet finished
 
 $ROOT = dirname(__DIR__, 2);
 
-include $ROOT.'includes/http.php';
-include $ROOT.'includes/email.php';
-include $ROOT.'includes/db.php';
-include $ROOT.'includes/order_manager.php';
-include $ROOT.'includes/product_manager.php';
-include $ROOT.'includes/systempay.php';
+require_once $ROOT.'/includes/http.php';
+require_once $ROOT.'/includes/email.php';
+require_once $ROOT.'/includes/db.php';
+require_once $ROOT.'/includes/order_manager.php';
+require_once $ROOT.'/includes/product_manager.php';
+require_once $ROOT.'/includes/systempay.php';
 
-include $ROOT.'config/config.php';
-include $ROOT.'config/creds.php';
+require_once $ROOT.'/config/config.php';
+require_once $ROOT.'/config/creds.php';
 
 // Check HTTP request type
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

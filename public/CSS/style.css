@@ -227,6 +227,11 @@ main {
     width: 100%;
 }
 
+fieldset {
+    border: 2px solid #000;
+    padding: 1em;
+}
+
 /* --- Boutons --- */
 .btn {
     background-color: var(--primary-yellow);
@@ -252,11 +257,17 @@ main {
 }
 
 input, textarea {
+    display: block;
     width: 100%;
     padding: 0.8rem;
     background: color-mix(in srgb, var(--primary-yellow), transparent 70%);
     border: 1px solid var(--secondary-blue);
-    margin-top: 0.5rem;
+    /* margin-top: 0.5rem; */
+}
+
+label {
+    display: block;
+    margin-top: 1em;
 }
 
 table {

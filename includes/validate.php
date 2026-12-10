@@ -10,6 +10,21 @@ class ValidationException extends RuntimeException {
     }
 }
 
+function _normalize_type(string $t): string {
+    $t = trim(strtolower($t));
+
+    // En PHP, gettype() retourne 'double' pour les floats : on normalise 'float' -> 'double'
+    if ($t === 'float') {
+        return 'double';
+    }
+
+    if ($t === 'null') {
+        return 'NULL';
+    }
+
+    return $t;
+}
+
 function check_structure(array $data, string $name, array $structure, bool $strict): void {
     $type_aliases = [
         'real'    => ['float', 'double'],
@@ -20,19 +35,19 @@ function check_structure(array $data, string $name, array $structure, bool $stri
         $extra_keys = array_diff_key($data, $structure);
         if (!empty($extra_keys)) {
             $unexpected = implode("', '", array_keys($extra_keys));
-            throw new CheckoutValidationException("Unexpected key(s) in $name data: '$unexpected'");
+            throw new ValidationException("Unexpected key(s) in $name data: '$unexpected'");
         }
     }
 
     foreach ($structure as $key => $rules) {
         // Rétrocompatibilité : ['id' => 'integer'] ou ['id' => ['integer', 'string']]
-        if (is_string($rules) || array_is_list($rules)) {
-            $rules = ['type' => $rules];
-        }
+        //if (is_string($rules) || array_is_list($rules)) {
+        //    $rules = ['type' => $rules];
+        //}
 
         $required = $rules['required'] ?? true;
 
-        // 1. Vérification de l'existence de la clé
+        // Vérification de l'existence de la clé
         if (!array_key_exists($key, $data)) {
             if ($required) {
                 throw new ValidationException("Key '$key' in $name data not found");
@@ -42,12 +57,13 @@ function check_structure(array $data, string $name, array $structure, bool $stri
 
         $value = $data[$key];
         $actual_type = gettype($value);
-        $requested_types = $rules['type'] ?? null;
+        $raw_types = $rules['type'] ?? null;
 
-        // 2. Résolution et vérification des types (supporte string, 'a|b', array et alias)
-        if ($requested_types !== null) {
+        // Résolution et vérification des types (supporte string, 'a|b', array et alias)
+        if ($raw_types !== null) {
+            $requested_types = is_array($raw_types) ? $raw_types : [$raw_types];
+
             $allowed_types = [];
-
             foreach ($requested_types as $t) {
                 $t = trim($t);
                 if (isset($type_aliases[$t])) {
@@ -57,15 +73,11 @@ function check_structure(array $data, string $name, array $structure, bool $stri
                 }
             }
 
-            // En PHP, gettype() retourne 'double' pour les floats : on normalise 'float' -> 'double'
-            $normalized_types = array_unique(array_map(
-                static fn(string $t): string => $t === 'float' ? 'double' : $t,
-                $allowed_types
-            ));
+            $normalized_types = array_unique(array_map('_normalize_type', $allowed_types));
 
             if (!in_array($actual_type, $normalized_types, true)) {
-                $expected_display = implode("' or '", $requested_types);
-                throw new ValidationException("Key '$key' in $name must be of type '$expected_display'");
+                $expected_display = implode("' or '", $normalized_types);
+                throw new ValidationException("Key '$key' in $name must be of type '$expected_display' but it's of type '$actual_type'");
             }
         }
 
@@ -119,68 +131,73 @@ function validate_address(string $address) {
 function validate_order(array $data, ProductManager $product_manager) {
     check_structure($data, "order", [
         // Delivery address
-        'delivery_country' => [
+        'shipping_given_name' => [
             'type' => 'string',
             'min_length' => 1,
         ],
-        'delivery_state' => [
+        'shipping_family_name' => [
             'type' => 'string',
             'min_length' => 1,
         ],
-        'delivery_city' => [
+        'shipping_civil_status' => [
+            'type' => 'string',
+            'in' => ['M', 'F']
+        ],
+        'shipping_country' => [
             'type' => 'string',
             'min_length' => 1,
         ],
-        'delivery_name' => [
+        'shipping_state' => [
+            'type' => ['string', 'null'],
+        ],
+        'shipping_city' => [
             'type' => 'string',
             'min_length' => 1,
         ],
-        'delivery_phone' => [
+        'shipping_postal_code' => [
             'type' => 'string',
             'min_length' => 1,
         ],
-        'delivery_street' => [
-            'type' => 'string',
-            'min_length' => 1,
+        'shipping_street' => [
+            'type' => ['string', 'null'],
         ],
-        'delivery_zip' => [
-            'type' => 'string',
-            'min_length' => 1,
+        'shipping_alternate_street' => [
+            'type' => ['string', 'null'],
         ],
 
         // Billing address
+        'billing_given_name' => [
+            'type' => 'string',
+            'min_length' => 1,
+        ],
+        'billing_family_name' => [
+            'type' => 'string',
+            'min_length' => 1,
+        ],
+        'billing_civil_status' => [
+            'type' => 'string',
+            'in' => ['M', 'F']
+        ],
         'billing_country' => [
             'type' => 'string',
             'min_length' => 1,
+        ],
+        'billing_state' => [
+            'type' => ['string', 'null'],
         ],
         'billing_city' => [
             'type' => 'string',
             'min_length' => 1,
         ],
-        'billing_address' => [
+        'billing_postal_code' => [
             'type' => 'string',
             'min_length' => 1,
         ],
-        'billing_email' => [
-            'type' => 'string',
-            'min_length' => 1,
-            'email' => true,
+        'billing_street' => [
+            'type' => ['string', 'null'],
         ],
-        'billing_name' => [
-            'type' => 'string',
-            'min_length' => 1,
-        ],
-        'billing_phone' => [
-            'type' => 'string',
-            'min_length' => 1,
-        ],
-        'billing_title' => [
-            'type' => 'string',
-            'min_length' => 1,
-        ],
-        'billing_zip' => [
-            'type' => 'string',
-            'min_length' => 1,
+        'billing_alternate_street' => [
+            'type' => ['string', 'null'],
         ],
 
         // Products
@@ -198,10 +215,14 @@ function validate_order(array $data, ProductManager $product_manager) {
             'in' => MONETARY_UNITS,
         ],
 
-        // Email
+        // Contact
         'email' => [
             'type' => 'string',
             'email' => true,
+        ],
+        'phone' => [
+            'type' => 'string',
+            'phone' => true,
         ],
 
         // Payment method
@@ -247,7 +268,7 @@ function validate_order(array $data, ProductManager $product_manager) {
 
         $product_price_unit = $product_info['price_unit'];
         if ($product_info['price_unit'] !== $price_unit) {
-            throw new ValidationException("Product of id '$id' is has price unit $product_price_unit, which is not the same as the order price unit $price_unit");
+            throw new ValidationException("Product of id '$id' is has price unit '$product_price_unit', which is not the same as the order price unit '$price_unit'");
         }
 
         $expected_product_price = $product_info['price_amount'];

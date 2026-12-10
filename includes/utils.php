@@ -3,6 +3,31 @@
 require_once dirname(__DIR__, 1) . '/config/config.php';
 
 
+function raw_error($http_code = 400) {
+    http_response_code($http_code);
+    exit();
+}
+
+
+function check_connection(array $allowed_roles): void {
+	session_start();
+	if (!isset($_SESSION["role"]) || !in_array($_SESSION["role"], $allowed_roles, true)) {
+		raw_error(403);
+	}
+}
+
+
+function json_error($msg, $http_code = 400) {
+    header('Content-Type: application/json; charset=utf-8');
+    echo(json_encode([
+        'error' => [
+            'message' => $msg
+        ]
+    ]));
+    raw_error($http_code);
+}
+
+
 function addheader($content, $navid) {
 	$ret = file_get_contents("header.html", true);
 	$ret = str_replace($navid, "active", $ret);
