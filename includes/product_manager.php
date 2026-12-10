@@ -21,7 +21,7 @@ class ProductManager
         int $price_amount,
         int $stock
     ): int {
-        if (!in_array(strtolower($price_unit), MONETARY_UNITS, true)) {
+        if (!in_array($price_unit, MONETARY_UNITS, true)) {
             throw new InvalidArgumentException("Unité monétaire invalide : {$price_unit}");
         }
 
@@ -31,7 +31,7 @@ class ProductManager
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
             'id'           => $id,
-            'price_unit'   => strtolower($price_unit),
+            'price_unit'   => $price_unit,
             'price_amount' => $price_amount,
             'stock'        => $stock,
         ]);
@@ -80,6 +80,30 @@ class ProductManager
             return 0;
         }
         return $product['stock'];
+    }
+
+    /**
+     * Retrieves a product stock.
+     */
+    public function get_product_stock_and_price(int $product_id): int
+    {
+        $sql = "SELECT stock, state, price_unit, price_amount FROM products WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id' => $product_id]);
+
+        $product = $stmt->fetch();
+
+        $stock = $product['stock'];
+        if ($product['state'] == ProductState::OUT_OF_STOCK) {
+            $stock = 0;
+        }
+
+        return [
+            'stock' => $stock,
+            'price_unit' => $product['price_unit'],
+            'price_amount' => $product['price_amount'],
+        ];
     }
 
     /**

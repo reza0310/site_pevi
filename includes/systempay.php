@@ -9,8 +9,9 @@ class SystemPay {
                 $body .= $value . '+';
             }
         }
-        $body .= $key;
-        return sha1($body);
+        //$body .= $key;
+        //return sha1($body, false);
+        return hash_hmac('sha256', $body, $key, false);
     }
 }
 

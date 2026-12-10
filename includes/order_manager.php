@@ -2,12 +2,6 @@
 
 require_once __DIR__ . '/db.php';
 
-enum PaymentMethod
-{
-    case SystemPay;
-    case Transaction;
-}
-
 class OrderManager
 {
     private PDO $pdo;
@@ -19,7 +13,7 @@ class OrderManager
 
     public static function order_id_to_string(int $product_id, PayementMethod $method): string {
         $prefix = 'C' . strtoupper(dechex($product_id)) . 'C';
-        if ($method == PayementMethod::Transaction) {
+        if ($method === PaymentMethod::TRANSACTION) {
             return $prefix . "V";
         } else {
             return $prefix . "S";
@@ -32,36 +26,36 @@ class OrderManager
 
     /**
      * Creates an order with items using a database transaction.
-     * $items = [ ['product_id' => 1, 'quantity' => 2, 'unit_price' => 1500], ... ]
+     * $items = [ ['id' => 1, 'quantity' => 2, 'unit_price' => 1500], ... ]
      */
-    public function create_order(array $items, int $total_price, string $price_unit = DEFAULT_MONETARY_UNIT): int
+    public function create_order(array $items, int $price_amount, string $price_unit = DEFAULT_MONETARY_UNIT): int
     {
         $this->pdo->beginTransaction();
 
         try {
             // Insert parent order
-            $sql_order = "INSERT INTO orders (total_price, price_unit, state, ordered_at)
-                         VALUES (:total_price, :price_unit, :state, NOW())";
+            $sql_order = "INSERT INTO orders (price_unit, price_amount, state, ordered_at)
+                         VALUES (:price_unit, :price_amount, :state, NOW())";
             $stmt_order = $this->pdo->prepare($sql_order);
             $stmt_order->execute([
-                'total_price' => $total_price,
                 'price_unit' => $price_unit,
+                'price_amount' => $price_amount,
                 'state' => OrderState::PENDING,
             ]);
 
             $order_id = (int) $this->pdo->lastInsertId();
 
             // Insert each item into order_items
-            $sqlItem = "INSERT INTO order_items (order_id, product_id, quantity, unit_price)
-                        VALUES (:order_id, :product_id, :quantity, :unit_price)";
-            $stmtItem = $this->pdo->prepare($sqlItem);
+            $sql_item = "INSERT INTO order_items (order_id, product_id, quantity, unit_price_amount)
+                        VALUES (:order_id, :product_id, :quantity, :unit_price_amount)";
+            $stmt_item = $this->pdo->prepare($sql_item);
 
             foreach ($items as $item) {
-                $stmtItem->execute([
+                $stmt_item->execute([
                     'order_id'   => $order_id,
-                    'product_id' => $item['product_id'],
+                    'product_id' => $item['id'],
                     'quantity'   => $item['quantity'],
-                    'unit_price' => $item['unit_price'],
+                    'unit_price_amount' => $item['unit_price'],
                 ]);
             }
 

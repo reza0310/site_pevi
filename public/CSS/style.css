@@ -223,7 +223,6 @@ header {
 main {
     flex: 1;
     padding: clamp(1rem, 4vw, 2rem);
-    max-width: 1200px;
     margin: 0 auto;
     width: 100%;
 }
@@ -293,12 +292,11 @@ th {
     padding: 1.5rem;
     border-radius: 8px;
     text-align: center;
-    margin-bottom: 1rem;
+    margin: 1rem auto;
     box-shadow: gray 0 0 5px;
 }
 
 .product-card img {
-    max-width: 100%;
     height: auto;
     border-radius: 1rem;
     border: 2px solid white;
@@ -377,8 +375,8 @@ footer a:hover {
 
 /* Article like format (CGU, CGV, Blog, ...) */
 .article {
-    width: min(100%, 70em);
-    max-width: 100%;
+    width: 100%;
+    max-width: 70em;
     padding: clamp(1rem, 4vw, 2rem);
     border-left: 2px solid white;
     border-right: 2px solid white;

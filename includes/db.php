@@ -54,6 +54,16 @@ class ProductState {
     ];
 }
 
+class PaymentMethod {
+    const SYSTEMPAY = 'systempay';
+    const TRANSACTION = 'transaction';
+
+    const ALL = [
+        SYSTEMPAY,
+        TRANSACTION,
+    ];
+}
+
 
 class Database
 {
@@ -93,12 +103,9 @@ class Database
         $sqlProducts = "
         CREATE TABLE IF NOT EXISTS products (
             id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-            slug VARCHAR(255) NOT NULL UNIQUE,
-            title VARCHAR(255) NOT NULL,
-            description TEXT NULL,
-            thumbnail VARCHAR(255) NULL,
             price_unit ENUM(".list_to_sql_enum(MONETARY_UNITS).") NOT NULL DEFAULT '".DEFAULT_MONETARY_UNIT."',
             price_amount BIGINT NOT NULL,
+            discount_amount BIGINT NULL,
             stock BIGINT NOT NULL DEFAULT 0,
             state ENUM(".list_to_sql_enum(ProductState::ALL).") NOT NULL DEFAULT '".ProductState::ACTIVE."',
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP

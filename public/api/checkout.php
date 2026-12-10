@@ -1,6 +1,21 @@
 <?php
 
-exit(404); // FIXME: Temporary disable this page because it's not yet finished
+function raw_error($http_code = 400) {
+    http_response_code($http_code);
+    exit();
+}
+
+function error($msg, $http_code = 400) {
+    header('Content-Type: application/json; charset=utf-8');
+    echo(json_encode([
+        'error' => [
+            'message' => $msg
+        ]
+    ]));
+    raw_error($http_code);
+}
+
+//raw_error(404); // FIXME: Temporary disable this page because it's not yet finished
 
 $ROOT = dirname(__DIR__, 2);
 
@@ -9,72 +24,62 @@ include $ROOT.'includes/db.php';
 include $ROOT.'includes/order_manager.php';
 include $ROOT.'includes/product_manager.php';
 include $ROOT.'includes/systempay.php';
+include $ROOT.'includes/validation.php';
 
 include $ROOT.'config/config.php';
 include $ROOT.'config/creds.php';
 
 // Check HTTP request type
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    exit(405); // Method Not Allowed
+    raw_error(405); // Method Not Allowed
 }
 
 // Check HTTP post request content type
 if ($_SERVER["CONTENT_TYPE"] !== 'application/json') {
-    exit(415); // Unsupported Media Type
+    raw_error(415); // Unsupported Media Type
 }
 
 // Read HTTP post JSON body
 $data = json_decode(file_get_contents('php://input'), true);
 if ($data === null) {
-    exit(400); // Bad Request
+    raw_error(400); // Bad Request
 }
 
 // Connect to DB
+
 $db = new Database(DB_HOST, DB_NAME, DB_USER, DB_PASS);
 $order_manager = new OrderManager($db);
 $product_manager = new ProductManager($db);
 
-// Check products availability
-$products = $data["products"];
-foreach ($products as $product) {
-    product_manager->get_product_stock($product['product_id']);
+// Validate order data
+
+try {
+    validate_order($data, $order_manager);
+} catch (ValidationException $e) {
+    error($e->getMessage());
 }
-
-// Check ship and billing address
-
-//$data['delivery_city'];
-//$data['delivery_country'];
-//$data['delivery_name'];
-//$data['delivery_phone'];
-//$data['delivery_state'];
-//$data['delivery_street'];
-//$data['delivery_zip'];
-
-//$data['billing_address'];
-//$data['billing_city'];
-//$data['billing_country'];
-//$data['billing_email'];
-//$data['billing_name'];
-//$data['billing_phone'];
-//$data['billing_title']; // Civilité
-//$data['billing_zip'];
-
-// Check client email address
-
-//$data['email'];
-
-// Check price
-
-//$data["price_amount"];
-//$data["price_unit"];
 
 // Create order in database
 
+$order_products = [];
+foreach ($data['products'] as $product_data) {
+    array_push($order_products, [
+        'id' => $product_data['id'],
+        'quantity' => $product_data['quantity'],
+        'unit_price' => $product_data['unit_price'],
+    ]);
+}
+
 $order_id = $order_manager->create_order(
-    // TODO
+    $items = $order_products,
+    $price_amount = $data['price_amount'],
+    $price_unit = DEFAULT_MONETARY_UNIT,
 );
 
 // Create Systempay order and sign it
+
+$order_payment_method = $data['payment_method'];
+$order_string_id = OrderManager::order_id_to_string($order_id, $order_payment_method);
 
 $systempay_order = [
     // SILENT : correspond au cas où l’acquisition des données carte est effectuée par le commerçant
@@ -159,7 +164,7 @@ $systempay_order = [
     // Paramètre facultatif. Numéro de commande qui pourra être rappelé dans l'e-
     // mail de confirmation de paiement adressé au client. Champ au format
     // alphanumérique. Seul le caractère spécial « - » est autorisé.
-    'vads_order_id' => ProductManager::product_id_to_string($order_id),
+    'vads_order_id' => $order_string_id,
 
     // Champs libres facultatifs pouvant par exemple servir à stocker un résumé de la
     // commande.

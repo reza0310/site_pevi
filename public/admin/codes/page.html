@@ -1,0 +1,260 @@
+<main>
+    <div class="product-card">
+    <h2 class="product-title">XYZ1</h2>
+    <p style="margin: 0.5em;">Créé le : <strong>01/02/2003</strong></p>
+    <p>Appartient à : <strong>Monsieur Jean Robert</strong></p>
+    <p>Adresse mail : <strong>jean@gmail.com</strong></p>
+    <p>Tél : <strong>+336 01 02 03 04</strong></p>
+    <p>Adresse : <strong>[Numéro et voie / lieu dit / boite postale], [Code postal], [Ville], [Pays][ | Complément d'adresse (facultatif)]</strong></p>
+    <br>
+    <a href="" class="btn" style="background-color: var(--secondary-blue); color: white;">Supprimer ce code</a>
+    </div>
+    <div class="product-card">
+    <h2 class="product-title">XYZ2</h2>
+    <p style="margin: 0.5em;">Créé le : <strong>01/02/2003</strong></p>
+    <p>Appartient à : <strong>Monsieur Jean Robert</strong></p>
+    <p>Adresse mail : <strong>jean@gmail.com</strong></p>
+    <p>Tél : <strong>+336 01 02 03 04</strong></p>
+    <p>Adresse : <strong>[Numéro et voie / lieu dit / boite postale], [Code postal], [Ville], [Pays][ | Complément d'adresse (facultatif)]</strong></p>
+    <br>
+    <a href="" class="btn" style="background-color: var(--secondary-blue); color: white;">Supprimer ce code</a>
+    </div>
+
+    <form id="checkout-form" style="border-top: 10px solid var(--primary-yellow);">
+        <div class="checkout-form-main">
+
+            <!-- ======== Address de livraison ======== -->
+
+            <div>
+                <h3>Adresse de Livraison (informations demandées par la poste)</h3>
+
+                <div layout="horizontal">
+                    <fieldset>
+                        <legend>Civilité *</legend>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td class="civil-status-choice-lbl"><label for="shipping-civil-status"><span>Madame</span></label></td>
+                                    <td><input type="radio" name="shipping-civil-status" value="FEMALE" checked></td>
+                                </tr>
+                                <tr>
+                                    <td class="civil-status-choice-lbl"><label for="shipping-civil-status"><span>Monsieur</span></label></td>
+                                    <td><input type="radio" name="shipping-civil-status" value="MALE"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </fieldset>
+                </div>
+
+                <label for="shipping-given-name">Prénom *</label>
+                <input id="shipping-given-name" autocomplete="given-name" maxlength="25" name="shipping-given-name" type="text" required>
+
+                <label for="shipping-family-name">Nom *</label>
+                <input id="shipping-family-name" autocomplete="family-name" maxlength="50" name="shipping-family-name" type="text" required>
+
+                <label for="shipping-country">Pays / Territoire *</label>
+                <br>
+                <select id="shipping-country" name="shipping-country" autocomplete="country-name" required>
+                    <option value="FR">France - Métropole</option>
+                    <option value="GP">France - Guadeloupe</option>
+                    <option value="GF">France - Guyane française</option>
+                    <option value="BL">France - Saint Barthélemy</option>
+                    <option value="MF">France - Saint Martin (partie française)</option>
+                    <option value="PM">France - Saint Pierre et Miquelon</option>
+                    <option value="MQ">France - Martinique</option>
+                    <option value="YT">France - Mayotte</option>
+                    <option value="RE">France - Réunion</option>
+                    <option value="TF">France - Terres australes françaises</option>
+                    <option value="DE">Allemagne</option>
+                    <option value="DE-BU">Allemagne - Busingen</option>
+                    <option value="DE-HE">Allemagne - Helgoland</option>
+                    <option value="GB">Royaume-Uni</option>
+                    <option value="BE">Belgique</option>
+                    <option value="AD">Andorre</option>
+                    <option value="ES">Espagne</option>
+                    <option value="ES-CE">Espagne - Ceuta</option>
+                    <option value="ES-BA">Espagne - Iles Baléares</option>
+                    <option value="ES-CA">Espagne - Îles Canaries</option>
+                    <option value="ES-ME">Espagne - Melilla</option>
+                    <option value="IE">Irlande</option>
+                    <option value="IT">Italie</option>
+                    <option value="IT-CI">Italie - Camppione d'Italia</option>
+                    <option value="IT-LI">Italie - Livigno</option>
+                    <option value="LU">Luxembourg</option>
+                    <option value="MC">Monaco</option>
+                    <option value="NL">Pays-Bas</option>
+                    <option value="PT">Portugal</option>
+                    <option value="CH">Suisse</option>
+                </select>
+                <br>
+
+                <label for="shipping-postal-code">Code postal *</label>
+                <input id="shipping-postal-code" autocomplete="postal-code" maxlength="5" name="shipping-postal-code" type="text" required>
+
+                <label for="shipping-city">Ville *</label>
+                <input id="shipping-city" autocomplete="address-level2" maxlength="45" name="shipping-city" type="text" required>
+
+                <p aria-live="polite">Veuillez saisir le champ "libellé de voie", ou le champ "lieu-dit ou boîte postale"</p>
+
+                <label for="shipping-street">Numéro et libellé de voie *</label>
+                <input id="shipping-street" autocomplete="address-line1" maxlength="60" name="shipping-street" type="text">
+
+                <label for="shipping-additional-street">Lieu-dit ou boîte postale *</label>
+                <input id="shipping-additional-street" autocomplete="off" maxlength="38" name="shipping-additional-street" type="text">
+
+                <br><br>
+                <fieldset>
+                    <legend>Compléments d'adresse</legend>
+                    <label for="shipping-additional-building">Bâtiment, résidence</label>
+                    <input autocomplete="off" maxlength="38" name="shipping-additional-building" type="text">
+                    <label for="shipping-additional-floor">Appartement, chez, étage</label>
+                    <input autocomplete="off" maxlength="38" name="shipping-additional-floor" type="text">
+                </fieldset>
+            </div>
+
+            <!-- ======== Address de facturation ======== -->
+
+            <div>
+                <h3>Adresse de Facturation</h3>
+
+                <label class="shipping-billing-same-lbl">
+                    <input id="shipping-billing-same" type="checkbox" checked> Identique à la livraison
+                </label>
+
+                <div id="address-facturation">
+                    <div layout="horizontal">
+                        <fieldset>
+                            <legend>Civilité *</legend>
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="civil-status-choice-lbl"><label for="billing-civil-status"><span>Madame</span></label></td>
+                                        <td><input type="radio" name="billing-civil-status" value="FEMALE" checked></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="civil-status-choice-lbl"><label for="billing-civil-status"><span>Monsieur</span></label></td>
+                                        <td><input type="radio" name="billing-civil-status" value="MALE"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </fieldset>
+                    </div>
+
+                    <label for="billing-given-name">Prénom *</label>
+                    <input id="billing-given-name" autocomplete="given-name" maxlength="25" name="billing-given-name" id="billing-given-name" type="text" required>
+
+                    <label for="billing-family-name">Nom *</label>
+                    <input id="billing-family-name" autocomplete="family-name" maxlength="50" name="billing-family-name" id="billing-family-name" type="text" required>
+
+                    <label for="billing-country">Pays / Territoire *</label>
+                    <br>
+                    <select id="billing-country" name="billing-country" autocomplete="country-name" required>
+                        <option value="FR">France - Métropole</option>
+                        <option value="GP">France - Guadeloupe</option>
+                        <option value="GF">France - Guyane française</option>
+                        <option value="BL">France - Saint Barthélemy</option>
+                        <option value="MF">France - Saint Martin (partie française)</option>
+                        <option value="PM">France - Saint Pierre et Miquelon</option>
+                        <option value="MQ">France - Martinique</option>
+                        <option value="YT">France - Mayotte</option>
+                        <option value="RE">France - Réunion</option>
+                        <option value="TF">France - Terres australes françaises</option>
+                        <option value="DE">Allemagne</option>
+                        <option value="DE-BU">Allemagne - Busingen</option>
+                        <option value="DE-HE">Allemagne - Helgoland</option>
+                        <option value="GB">Royaume-Uni</option>
+                        <option value="BE">Belgique</option>
+                        <option value="AD">Andorre</option>
+                        <option value="ES">Espagne</option>
+                        <option value="ES-CE">Espagne - Ceuta</option>
+                        <option value="ES-BA">Espagne - Iles Baléares</option>
+                        <option value="ES-CA">Espagne - Îles Canaries</option>
+                        <option value="ES-ME">Espagne - Melilla</option>
+                        <option value="IE">Irlande</option>
+                        <option value="IT">Italie</option>
+                        <option value="IT-CI">Italie - Camppione d'Italia</option>
+                        <option value="IT-LI">Italie - Livigno</option>
+                        <option value="LU">Luxembourg</option>
+                        <option value="MC">Monaco</option>
+                        <option value="NL">Pays-Bas</option>
+                        <option value="PT">Portugal</option>
+                        <option value="CH">Suisse</option>
+                    </select>
+                    <br>
+
+                    <label for="billing-postal-code">Code postal *</label>
+                    <input id="billing-postal-code" autocomplete="postal-code" maxlength="5" name="billing-postal-code" type="text" required>
+
+                    <label for="billing-city">Ville *</label>
+                    <input id="billing-city" autocomplete="address-level2" maxlength="45" name="billing-city" type="text" required>
+
+                    <p aria-live="polite">Veuillez saisir le champ "libellé de voie", ou le champ "lieu-dit ou boîte postale"</p>
+
+                    <label for="billing-street">Numéro et libellé de voie *</label>
+                    <input id="billing-street" autocomplete="address-line1" maxlength="60" name="billing-street" type="text">
+
+                    <label for="billing-additional-street">Lieu-dit ou boîte postale *</label>
+                    <input id="billing-additional-street" autocomplete="off" maxlength="38" name="billing-additional-street" type="text">
+
+                    <br><br>
+                    <fieldset>
+                        <legend>Compléments d'adresse</legend>
+                        <label for="billing-additional-building">Bâtiment, résidence</label>
+                        <input autocomplete="off" maxlength="38" name="billing-additional-building" type="text">
+                        <label for="billing-additional-floor">Appartement, chez, étage</label>
+                        <input autocomplete="off" maxlength="38" name="billing-additional-floor" type="text">
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+
+        <br><br><br><br>
+        <fieldset>
+            <legend>Informations pour le suivi du colis et de la commande</legend>
+            <label for="follow-phone">
+                <span>Numéro de téléphone avec indicateur pays</span>
+            </label>
+            <input autocomplete="tel" maxlength="20" name="follow-phone" type="tel" inputmode="decimal">
+            <p>Le format attendu doit comporter l'indicateur puis 9 chiffres. Exemple : +336 12 34 56 78</p>
+            <label for="follow-email">
+                <span>Email du destinataire</span>
+            </label>
+            <input autocomplete="email" maxlength="128" name="follow-email" type="text">
+            <p>Le format attendu doit être email@mail.com.</p>
+        </fieldset>
+            <label for="taux">
+                <span>TAUX DE REDUCTION (taper 20 pour 20%)</span>
+            </label>
+            <input maxlength="2" name="taux" type="number" inputmode="decimal">
+
+        <button type="submit" class="btn checkout-form-submit-btn">Générer un nouveau code</button>
+    </form>
+    <script>
+        const af = document.getElementById('address-facturation');
+        const af_same = document.getElementById('shipping-billing-same');
+        const af_required_inputs = [
+            document.getElementById('billing-postal-code'),
+            document.getElementById('billing-city'),
+            document.getElementById('billing-country'),
+            document.getElementById('billing-family-name'),
+            document.getElementById('billing-given-name'),
+        ];
+
+        function up_adresse() {
+            if (af_same.checked) {
+                af.style.display = 'none';
+                for (const e of af_required_inputs) {
+                    e.required = false;
+                }
+            } else {
+                af.style.display = 'block';
+                for (const e of af_required_inputs) {
+                    e.required = true;
+                }
+            }
+        }
+
+        af_same.addEventListener('change', up_adresse);
+        up_adresse();
+    </script>
+</main>

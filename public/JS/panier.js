@@ -60,79 +60,81 @@ class Basket {
         let soustotal = parseFloat(document.getElementById('sous-total').innerHTML);
         let port = 0;
         const country = this.shipping_country_elem.value;
-        if (country == 'FR') {
+        if (soustotal <= 0) {
+            port = 0;
+        } else if (country == 'FR') {
             if (soustotal < 20) {
                 // 1 jeu
                 // 122g
-                port = 549+61+10; // Port + carton + papier bulle / mise en boîte
+                port = (549+61+10)*1.2; // Port + carton + papier bulle / mise en boîte + TVA
             } else if (soustotal < 50) {
                 // 3 jeux
                 // 455g
-                port = 759+229+3*10; // Port + carton + papier bulle / mise en boîte
+                port = (759+229+3*10)*1.2; // Port + carton + papier bulle / mise en boîte + TVA
             } else if (soustotal < 100) {
                 // 6 jeux
                 // 740g
-                port = 929+229+6*10; // Port + carton + papier bulle / mise en boîte
+                port = (929+229+6*10)*1.2; // Port + carton + papier bulle / mise en boîte + TVA
             } else if (soustotal < 150) {
                 // 9 jeux
                 // 1025g
-                port = 1119+229+9*10; // Port + carton + papier bulle / mise en boîte
+                port = (1119+229+9*10)*1.2; // Port + carton + papier bulle / mise en boîte + TVA
             } else if (soustotal < 200) {
                 // 12 jeux
                 // 1310g
-                port = 1119+229+12*10; // Port + carton + papier bulle / mise en boîte
+                port = (1119+229+12*10)*1.2; // Port + carton + papier bulle / mise en boîte + TVA
             } else if (soustotal < 250) {
                 // 16 jeux
                 // 1690g
-                port = 1119+229+16*10; // Port + carton + papier bulle / mise en boîte
+                port = (1119+229+16*10)*1.2; // Port + carton + papier bulle / mise en boîte + TVA
             } else {
                 port = 0;
             }
         } else if (country == 'GP' || country == 'GF' || country == 'BL' || country == 'MF' || country == 'PM' || country == 'MQ' || country == 'YT' || country == 'RE' || country == 'TF') {
-            if (soustotal < 20) {
-                port = 1202+61+10;
+            if (0 < soustotal < 20) {
+                port = (1202+61+10)*1.2;
             } else if (soustotal < 50) {
-                port = 1202+229+3*10;
+                port = (1202+229+3*10)*1.2;
             } else if (soustotal < 100) {
-                port = 19+229+6*10;
+                port = (1900+229+6*10)*1.2;
             } else if (soustotal < 150) {
-                port = 2589+229+9*10;
+                port = (2589+229+9*10)*1.2;
             } else if (soustotal < 200) {
-                port = 2589+229+12*10;
+                port = (2589+229+12*10)*1.2;
             } else if (soustotal < 250) {
-                port = 2589+229+16*10;
+                port = (2589+229+16*10)*1.2;
             } else {
                 port = 0;
             }
         } else if (country == 'GB') {
-            if (soustotal < 20) {
-                port = 1899+61+10;
+            if (0 < soustotal < 20) {
+                port = (1899+61+10)*1.2;
             } else if (soustotal < 50) {
-                port = 1899+229+3*10;
+                port = (1899+229+3*10)*1.2;
             } else if (soustotal < 100) {
-                port = 2339+229+6*10;
+                port = (2339+229+6*10)*1.2;
             } else if (soustotal < 150) {
-                port = 2619+229+9*10;
+                port = (2619+229+9*10)*1.2;
             } else if (soustotal < 200) {
-                port = 2619+229+12*10;
+                port = (2619+229+12*10)*1.2;
             } else if (soustotal < 250) {
-                port = 2619+229+16*10;
+                port = (2619+229+16*10)*1.2;
             } else {
                 port = 0;
             }
         } else {
-            if (soustotal < 20) {
-                port = 1499+61+10;
+            if (0 < soustotal < 20) {
+                port = (1499+61+10)*1.2;
             } else if (soustotal < 50) {
-                port = 1499+229+3*10;
+                port = (1499+229+3*10)*1.2;
             } else if (soustotal < 100) {
-                port = 1939+229+6*10;
+                port = (1939+229+6*10)*1.2;
             } else if (soustotal < 150) {
-                port = 2219+229+9*10;
+                port = (2219+229+9*10)*1.2;
             } else if (soustotal < 200) {
-                port = 2219+229+12*10;
+                port = (2219+229+12*10)*1.2;
             } else if (soustotal < 250) {
-                port = 2219+229+16*10;
+                port = (2219+229+16*10)*1.2;
             } else {
                 port = 0;
             }
