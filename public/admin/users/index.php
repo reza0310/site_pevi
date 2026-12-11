@@ -29,13 +29,77 @@ if ($table) {
     foreach ($res as $compte) {
         $tr = $dom->createElement('tr');
 
+        // ELEMENTS REUTILISES
+        $hidden = $dom->createElement('input');
+        $hidden->setAttribute('type', 'hidden');
+        $hidden->setAttribute('name', 'id');
+        $hidden->setAttribute('value', $compte["id"]);
+
+        $valider = $dom->createElement('button', 'TODO');
+        $valider->setAttribute('type', 'submit');
+        $valider->setAttribute('class', 'btn checkout-form-submit-btn');
+
+        // INFORMATIONS VUES
         $tr->appendChild($dom->createElement('td', $compte['id']));
         $tr->appendChild($dom->createElement('td', $compte['login']));
         $tr->appendChild($dom->createElement('td', $compte['role']));
-        $tr->appendChild($dom->createElement('td', 'TODO'));
-        $tr->appendChild($dom->createElement('td', 'TODO'));
-        $tr->appendChild($dom->createElement('td', 'TODO'));
 
+        // CHANGER MDP
+        $form = $dom->createElement('form');
+        $form->setAttribute('action', 'change_pass.php');
+        $form->setAttribute('method', 'post');
+        $form->appendChild($hidden->cloneNode(true));
+
+        $input = $dom->createElement('input');
+        $input->setAttribute('name', 'pass');
+        $input->setAttribute('type', 'password');
+        $form->appendChild($input);
+
+        $valider->textContent = "Modifier";
+        $form->appendChild($valider->cloneNode(true));
+        $td = $dom->createElement('td');
+        $td->appendChild($form);
+        $tr->appendChild($td);
+
+        // CHANGER ROLE
+        $form = $dom->createElement('form');
+        $form->setAttribute('action', 'change_role.php');
+        $form->setAttribute('method', 'post');
+        $form->appendChild($hidden->cloneNode(true));
+
+        $select = $dom->createElement('select');
+        $select->setAttribute('name', 'role');
+        $option = $dom->createElement('option');
+        $option->setAttribute('value', 'ADMIN');
+        $option->appendChild($dom->createTextNode('Administrateur'));
+        $select->appendChild($option);
+        $option = $dom->createElement('option');
+        $option->setAttribute('value', 'MOD');
+        $option->appendChild($dom->createTextNode('Modérateur'));
+        $select->appendChild($option);
+        $option = $dom->createElement('option');
+        $option->setAttribute('value', 'VIEW');
+        $option->appendChild($dom->createTextNode('Observateur'));
+        $select->appendChild($option);
+        $form->appendChild($select);
+
+        $form->appendChild($valider->cloneNode(true));
+        $td = $dom->createElement('td');
+        $td->appendChild($form);
+        $tr->appendChild($td);
+
+        // SUPPRIMER COMPTE
+        $form = $dom->createElement('form');
+        $form->setAttribute('action', 'remove_user.php');
+        $form->setAttribute('method', 'post');
+        $form->appendChild($hidden->cloneNode(true));
+        $valider->textContent = "Supprimer";
+        $form->appendChild($valider->cloneNode(true));
+        $td = $dom->createElement('td');
+        $td->appendChild($form);
+        $tr->appendChild($td);
+
+        // METTRE DANS TABLEAU
         $table->appendChild($tr);
     }
 }
