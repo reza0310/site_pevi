@@ -1,3 +1,29 @@
 <main>
-    
+    <table id="users_list">
+    <tr>
+        <th>Identifiant</th>
+        <th>Login</th>
+        <th>Rôle</th>
+        <th>Changer mdp</th>
+        <th>Changer rôle</th>
+        <th>Supprimer compte</th>
+    </tr>
+    </table>
+    <form action="add_user.php" method="post">
+        <fieldset>
+            <legend>AJOUTER UN UTILISATEUR</legend>
+            <label for="id">Identifiant</label>
+            <input name="id" type="text" required>
+            <label for="pass">Mot de passe</label>
+            <input name="pass" type="password">
+            <label for="role">Rôle</label>
+            <select name="role" required>
+                <option value="ADMIN">Administrateur</option>
+                <option value="MOD">Modérateur</option>
+                <option value="VIEW">Observateur</option>
+            </select>
+            <br><br>
+            <button type="submit" class="btn checkout-form-submit-btn">Créer</button>
+        </fieldset>
+    </form>
 </main>
