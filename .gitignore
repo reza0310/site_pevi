@@ -7,3 +7,6 @@ assets/
 
 # Record or HTTP requests
 requests/
+
+# Where test data are stored (like mysql data)
+data/

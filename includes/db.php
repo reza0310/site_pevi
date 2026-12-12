@@ -92,9 +92,9 @@ class Database
         return $result;
     }
 
-    public function __construct(string $host, string $dbname, string $user, string $pass)
+    public function __construct(string $host, string $dbname, string $user, string $pass, int $port = 3306)
     {
-        $dsn = "mysql:host={$host};dbname={$dbname};charset=utf8mb4";
+        $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
         $options = [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
