@@ -5,7 +5,8 @@ require_once $ROOT.'/config/config.php';
 require_once $ROOT.'/includes/db.php';
 require_once $ROOT.'/includes/utils.php';
 
-check_connection(["SUPER_FULL_OMEGA_ADMIN_ULTRA_BADASS"]); // IMPORTANT
+// IMPORTANT: Only super_full_omega_admin_ultra_badass can access this endpoint
+check_authorization([]);
 
 $db = new Database(DB_HOST, DB_NAME, DB_USER, DB_PASS);
 

@@ -5,7 +5,7 @@ require_once $ROOT.'/includes/utils.php';
 require_once $ROOT.'/config/config.php';
 require_once $ROOT.'/config/creds.php';
 
-check_connection(["admin", "SUPER_FULL_OMEGA_ADMIN_ULTRA_BADASS"]);
+check_authorization([Roles::ADMIN]);
 
 // Lire le fichier HTML
 $html = file_get_contents('page.html');

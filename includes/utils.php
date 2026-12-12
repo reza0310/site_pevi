@@ -9,15 +9,21 @@ function raw_error($http_code = 400) {
 }
 
 
-function check_connection(array $allowed_roles): void {
+function check_authorization(array $allowed_roles): void {
 	session_start();
-	if (!isset($_SESSION["role"]) || !in_array($_SESSION["role"], $allowed_roles, true)) {
+
+	if (!isset($_SESSION["role"])) {
+		raw_error(403);
+	}
+
+	$role = $_SESSION["role"];
+	if (!in_array($role, $allowed_roles, true) && $role !== 'super_full_omega_admin_ultra_badass') {
 		raw_error(403);
 	}
 }
 
 
-function json_error($msg, $http_code = 400) {
+function json_error(string $msg, int $http_code = 400): void {
     header('Content-Type: application/json; charset=utf-8');
     echo(json_encode([
         'error' => [
@@ -27,10 +33,45 @@ function json_error($msg, $http_code = 400) {
     raw_error($http_code);
 }
 
+function json_read(): mixed {
+	// Check HTTP request type (must have a body)
+	if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+		raw_error(405); // Method Not Allowed
+	}
+
+	// Check HTTP post request content type
+	if ($_SERVER["CONTENT_TYPE"] !== 'application/json') {
+		raw_error(415); // Unsupported Media Type
+	}
+
+	// Read HTTP post JSON body
+	$data = json_decode(file_get_contents('php://input'), true);
+	if ($data === null) {
+		raw_error(400); // Bad Request
+	}
+
+	return $data;
+}
+
+function json_reply(array $data, int $http_code = 200): void {
+	header('Content-Type: application/json; charset=utf-8');
+    if ($data !== null) {
+		echo(json_encode($data));
+	}
+    raw_error($http_code);
+}
+
 
 function addheader($content, $navid) {
 	$ret = file_get_contents("header.html", true);
 	$ret = str_replace($navid, "active", $ret);
+	$ret = str_replace("%php%", $content, $ret);
+	$ret = str_replace("%basedir%", BASEDIR, $ret);
+	return $ret;
+}
+
+function add_admin_header($content) {
+	$ret = file_get_contents("admin_header.html", true);
 	$ret = str_replace("%php%", $content, $ret);
 	$ret = str_replace("%basedir%", BASEDIR, $ret);
 	return $ret;

@@ -1,4 +1,4 @@
 <?php
 require_once dirname(__DIR__, 3) . '/includes/utils.php';
-echo(addheader(file_get_contents('page.html'), 'uno'));
+echo(add_admin_header(file_get_contents('page.html'), 'uno'));
 ?>

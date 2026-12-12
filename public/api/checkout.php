@@ -15,21 +15,7 @@ require_once $ROOT.'/config/creds.php';
 
 //raw_error(404); // FIXME: Temporary disable this page because it's not yet finished
 
-// Check HTTP request type
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    raw_error(405); // Method Not Allowed
-}
-
-// Check HTTP post request content type
-if ($_SERVER["CONTENT_TYPE"] !== 'application/json') {
-    raw_error(415); // Unsupported Media Type
-}
-
-// Read HTTP post JSON body
-$data = json_decode(file_get_contents('php://input'), true);
-if ($data === null) {
-    raw_error(400); // Bad Request
-}
+$data = json_read();
 
 // Connect to DB
 

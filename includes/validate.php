@@ -120,15 +120,15 @@ function check_structure(array $data, string $name, array $structure, bool $stri
     }
 }
 
-function validate_email(string $email) {
+function validate_email(string $email): bool {
     return true; // TODO
 }
 
-function validate_address(string $address) {
+function validate_address(array $address): bool {
     return true; // TODO
 }
 
-function validate_order(array $data, ProductManager $product_manager) {
+function validate_order(array $data, ProductManager $product_manager): void {
     check_structure($data, "order", [
         // Delivery address
         'shipping_given_name' => [
