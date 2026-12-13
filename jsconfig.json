@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "checkJs": false,
+        "strictNullChecks": true,
+        "strictFunctionTypes": true,
+        "strict": true,
+        "paths": {
+            "/*": ["./public/*"]
+        }
+    },
+    "exclude": [
+        "node_modules",
+        "**/node_modules/*"
+    ]
+}

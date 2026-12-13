@@ -1,3 +1,6 @@
+import { Popup } from "/JS/popup.js";
+
+
 class Basket {
     constructor() {
         this.checkout_form_elem = document.getElementById('checkout-form');
@@ -18,7 +21,7 @@ class Basket {
 
         this.subtotal_price_elem = document.getElementById('sous-total');
         this.shipping_price_elem = document.getElementById('port');
-        this.total_price_elem = document.getElementById('total')
+        this.total_price_elem = document.getElementById('total');
 
         this.products_list_elem = document.getElementById('products-list');
 

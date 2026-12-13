@@ -54,8 +54,7 @@ class ProductManager
     public function get_all_products(): array | null
     {
         $products = $this->db->sql_select_many_request(
-            $sql = "SELECT stock, state, price_unit, price_amount FROM products",
-            $args = [ 'id' => $product_id ],
+            $sql = "SELECT stock, state, price_unit, price_amount FROM products"
         );
 
         return $products;

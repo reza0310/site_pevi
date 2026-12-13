@@ -1,12 +1,47 @@
+<template id="product-card-template">
+    <li class="product-card">
+        <div class="product-card-header">
+            <h2 class="product-title">Titre du produit</h2>
+            <button class="product-delete-btn" type="button" aria-label="Supprimer le produit" title="Supprimer">
+                <i>&times;</i>
+            </button>
+        </div>
+
+        <div class="product-details">
+            <div class="product-field">
+                <span class="product-field-label">State</span>
+                <span class="product-state" data-state="active"></span>
+            </div>
+            <div class="product-field">
+                <span class="product-field-label">Stock</span>
+                <span class="product-stock"></span>
+            </div>
+            <div class="product-field">
+                <span class="product-field-label">Price</span>
+                <span class="product-price"></span>
+            </div>
+        </div>
+    </li>
+</template>
+
+<link rel="stylesheet" href="products.css">
+
+<script src="products.js" type="module"></script>
+
 <main>
-    <div class="product-card">
-    <h2 class="product-title">XYZ1</h2>
-    <p style="margin: 0.5em;">Créé le : <strong>01/02/2003</strong></p>
-    <p>Appartient à : <strong>Monsieur Jean Robert</strong></p>
-    <p>Adresse mail : <strong>jean@gmail.com</strong></p>
-    <p>Tél : <strong>+336 01 02 03 04</strong></p>
-    <p>Adresse : <strong>[Numéro et voie / lieu dit / boite postale], [Code postal], [Ville], [Pays][ | Complément d'adresse (facultatif)]</strong></p>
-    <br>
-    <a href="" class="btn" style="background-color: var(--secondary-blue); color: white;">Supprimer ce code</a>
+    <fieldset class="product-filters">
+        <legend>Filters</legend>
+        <!-- Exemple de structure pour vos futurs filtres -->
+        <div class="filters-content">
+            TODO
+        </div>
+    </fieldset>
+
+    <ul id="product-cards"></ul>
+
+    <div class="create-btn-container">
+        <button id="product-create-btn" type="button" aria-label="Ajouter un produit" title="Ajouter un produit">
+            <i>+</i>
+        </button>
     </div>
 </main>

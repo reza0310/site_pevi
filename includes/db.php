@@ -109,7 +109,7 @@ class Database
         return $this->pdo;
     }
 
-    public function sql_select_one_request(string $sql, array $args): array
+    public function sql_select_one_request(string $sql, array $args = []): array
     {
         $stmt = $this->pdo->prepare($sql);
         if ($stmt === false) {
@@ -121,7 +121,7 @@ class Database
         return $stmt->fetch();
     }
 
-    public function sql_select_many_request(string $sql, array $args): array | null
+    public function sql_select_many_request(string $sql, array $args = []): array | null
     {
         $stmt = $this->pdo->prepare($sql);
         if ($stmt === false) {
@@ -133,7 +133,7 @@ class Database
         return $stmt->fetchAll();
     }
 
-    public function sql_update_request(string $sql, array $args): bool
+    public function sql_update_request(string $sql, array $args = []): bool
     {
         if (!$this->pdo->beginTransaction()) {
             return false;
