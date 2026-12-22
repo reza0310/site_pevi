@@ -15,16 +15,16 @@ if (ADMIN_ENABLE && $_POST["id"] === ADMIN_USERNAME && $_POST["pass"] === ADMIN_
     exit;
 }
 
-//$db->get_pdo()->beginTransaction();
-
-//try {
 $sql = "SELECT * FROM accounts WHERE login = :login";
 
 $stmt = $db->get_pdo()->prepare($sql);
 $stmt->execute(['login' => $_POST["id"]]);
 $res = $stmt->fetch();
 
-if ($res == null || !password_verify($_POST["pass"], $res[2])) {
+error_log(password_verify($_POST["pass"], $res["hash"]), 0);
+error_log($_POST["pass"], 0);
+error_log($res["hash"], 0);
+if ($res == null || !password_verify($_POST["pass"], $res["hash"])) {
 	raw_error(403);
 } else {
     session_start();
@@ -35,9 +35,4 @@ if ($res == null || !password_verify($_POST["pass"], $res[2])) {
     header("Location: /admin/hub"); // Automatically set exit code to 302 if exit code has not already been set
     exit;
 }
-//$this->pdo->commit();
-/*} catch (Exception $e) {
-    $this->pdo->rollBack();
-    throw $e;
-}*/
 ?>
