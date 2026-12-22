@@ -1,0 +1,26 @@
+{
+    "sub_pics": ["elementalis_1.jpg", "elementalis_2.jpg", "elementalis_3.jpg"],
+    "authors": ["X"],
+    "illustrators": ["X"],
+    "players_count": "de 2 à 4 et plus avec plus de boites, recommandé pour 3",
+    "players_count": {
+        "min": null,
+        "max": null,
+        "recommended": null,
+        "extensible": null
+    },
+    "tags": ["simple", "rapide", "mon cul"],
+    "min_age": 14,
+    "aspect": "social",
+    "date": "JJ/MM/AAAA", // ISO8601 ?
+    "licence": "",
+    "desc": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA avec BEACOUP plus de A",
+    "fabriquants": {
+        "cartes": [
+            { "name": "PrintEurope", "country": "France", "url": "https://www.printeurope.fr/" }
+        ],
+        "boites": [
+            { "name": "PrintEurope", "country": "France", "url": "https://www.printeurope.fr/" }
+        ]
+    }
+}

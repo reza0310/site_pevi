@@ -11,19 +11,6 @@ class OrderManager
         $this->pdo = $db->get_pdo();
     }
 
-    public static function order_id_to_string(int $product_id, PayementMethod $method): string {
-        $prefix = 'C' . strtoupper(dechex($product_id)) . 'C';
-        if ($method === PaymentMethod::TRANSACTION) {
-            return $prefix . "V";
-        } else {
-            return $prefix . "S";
-        }
-    }
-
-    public static function order_id_from_string(string $str): int {
-        return hexdec(substr($str, 1, strlen() - 2));
-    }
-
     /**
      * Creates an order with items using a database transaction.
      * $items = [ ['id' => 1, 'quantity' => 2, 'unit_price' => 1500], ... ]

@@ -15,17 +15,26 @@ $product_manager = new ProductManager($db);
 
 $data = json_read();
 
-$result = $product_manager->update_product_state(
-    $product_id = $data['id'],
-    $new_state = $data['state'],
+$id = $product_manager->create_product(
+    $id = $data['id'],
+    $price_unit = DEFAULT_MONETARY_UNIT,
+    $price_amount = $data['price'],
+    $stock = $data['stock'],
+    $state = $data['state'],
 );
 
-if (!$result) {
-    json_error("Failed to update database entry");
+if ($id === null) {
+    json_error("Failed to create new database entry");
 }
 
 json_reply([
     "id" => $id,
+    "price" => [
+        "unit" => DEFAULT_MONETARY_UNIT,
+        "amount" => $data['price'],
+    ],
+    "stock" => $data['stock'],
+    "state" => $data['state'],
 ], 200);
 
 ?>

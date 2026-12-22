@@ -51,7 +51,7 @@ $order_id = $order_manager->create_order(
 // Create Systempay order and sign it
 
 $order_payment_method = $data['payment_method'];
-$order_string_id = OrderManager::order_id_to_string($order_id, $order_payment_method);
+$order_string_id = order_id_to_string($order_id, $order_payment_method);
 
 $systempay_order = [
     // SILENT : correspond au cas où l’acquisition des données carte est effectuée par le commerçant

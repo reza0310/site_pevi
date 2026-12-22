@@ -26,7 +26,11 @@ if (!$result) {
 }
 
 json_reply([
-    "id" => $id,
+    "id" => $data['id'],
+    "price" => [
+        "amount" => $data['price'],
+        "unit" => DEFAULT_MONETARY_UNIT,
+    ],
 ], 200);
 
 ?>

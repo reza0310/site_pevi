@@ -41,7 +41,7 @@ class HTTP {
      * @return  HTTP-Response body or an empty string if the request fails or is empty
      */
     public static function get(string $url, array $params = [], array $header = []) {
-        return request('GET', $url, $params, $header, null);
+        return HTTP::request('GET', $url, $params, $header, null);
     }
 
     /**
@@ -52,7 +52,7 @@ class HTTP {
      * @return  HTTP-Response body or an empty string if the request fails or is empty
      */
     private static function post(string $url, string $body, array $header = []) {
-        return request('POST', $url, [], $header, $body);
+        return HTTP::request('POST', $url, [], $header, $body);
     }
 
     /**
@@ -63,7 +63,7 @@ class HTTP {
      * @return  HTTP-Response body or an empty string if the request fails or is empty
      */
     public static function put(string $url, string $body, array $header = []) {
-        return request('PUT', $url, [], $header, $body);
+        return HTTP::request('PUT', $url, [], $header, $body);
     }
 
     /**
@@ -74,7 +74,18 @@ class HTTP {
      * @return  HTTP-Response body or an empty string if the request fails or is empty
      */
     public static function delete(string $url, string $body, array $header = []) {
-        return request('DELETE', $url, [], $header, $body);
+        return HTTP::request('DELETE', $url, [], $header, $body);
+    }
+
+    /**
+     * @category Make HTTP-PATCH call
+     * @param   $url
+     * @param   $body
+     * @param   array $header
+     * @return  HTTP-Response body or an empty string if the request fails or is empty
+     */
+    public static function patch(string $url, string $body, array $header = []) {
+        return HTTP::request('PATCH', $url, [], $header, $body);
     }
 }
 

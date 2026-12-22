@@ -15,9 +15,9 @@ $product_manager = new ProductManager($db);
 
 $data = json_read();
 
-$result = $product_manager->update_product_stock(
+$result = $product_manager->update_product_state(
     $product_id = $data['id'],
-    $delta = $data['delta'],
+    $new_state = $data['state'],
 );
 
 if (!$result) {
@@ -26,6 +26,7 @@ if (!$result) {
 
 json_reply([
     "id" => $id,
+    "state" => $data['state'],
 ], 200);
 
 ?>

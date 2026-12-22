@@ -19,20 +19,26 @@ class ProductManager
         int $id,
         string $price_unit,
         int $price_amount,
-        int $stock
+        int $stock,
+        int $state,
     ): int | null {
         if (!in_array($price_unit, MONETARY_UNITS, true)) {
             throw new InvalidArgumentException("Unité monétaire invalide : {$price_unit}");
         }
 
+        if (!in_array($state, ProductState::ALL, true)) {
+            throw new InvalidArgumentException("Invalid product state : {$state}");
+        }
+
         if (!$this->db->sql_update_request(
             $sql = "INSERT INTO products (id, price_unit, price_amount, stock, state)
-                    VALUES (:id, :price_unit, :price_amount, :stock, 'active')",
+                    VALUES (:id, :price_unit, :price_amount, :stock, :state)",
             $args = [
                 'id'           => $id,
                 'price_unit'   => $price_unit,
                 'price_amount' => $price_amount,
                 'stock'        => $stock,
+                'state'        => $state,
             ],
         )) {
             return null;
@@ -54,7 +60,7 @@ class ProductManager
     public function get_all_products(): array | null
     {
         $products = $this->db->sql_select_many_request(
-            $sql = "SELECT stock, state, price_unit, price_amount FROM products"
+            $sql = "SELECT id, stock, state, price_unit, price_amount FROM products"
         );
 
         return $products;
@@ -69,8 +75,8 @@ class ProductManager
         if (!$this->db->sql_update_request(
             $sql = "UPDATE products SET stock = stock + :delta WHERE id = :id",
             $args = [
+                'id' => $product_id,
                 'delta' => $delta,
-                'id'    => $product_id,
             ],
         )) {
             return false;
@@ -95,6 +101,7 @@ class ProductManager
         return $this->db->sql_update_request(
             $sql = "UPDATE products SET price_amount = :price_amount, price_unit = :price_unit WHERE id = :id",
             $args = [
+                'id' => $product_id,
                 'price_amount' => $new_price,
                 'price_unit'   => $new_unit,
             ],
@@ -112,7 +119,10 @@ class ProductManager
 
         return $this->db->sql_update_request(
             $sql = "UPDATE products SET state = :state WHERE id = :id",
-            $args = [ 'state' => $new_state ],
+            $args = [
+                'id' => $product_id,
+                'state' => $new_state,
+            ],
         );
     }
 

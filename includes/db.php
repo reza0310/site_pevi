@@ -77,6 +77,26 @@ class Roles {
 }
 
 
+function order_id_to_string(int $order_id, PayementMethod $method): string {
+    $prefix = 'C' . strtoupper(dechex($order_id)) . 'C';
+    if ($method === PaymentMethod::TRANSACTION) {
+        return $prefix . "V";
+    } else {
+        return $prefix . "S";
+    }
+}
+
+
+function order_id_from_string(string $str): int {
+    return hexdec(substr($str, 1, strlen() - 2));
+}
+
+
+function product_id_to_string(int $product_id): string {
+    return str_pad(strval($product_id), 3, '0', STR_PAD_LEFT);
+}
+
+
 class Database
 {
     private PDO $pdo;

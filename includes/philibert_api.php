@@ -1,5 +1,8 @@
 <?php
 
+require_once __DIR__ . '/http.php';
+require_once __DIR__ . '/db.php';
+
 require_once dirname(__DIR__, 1) . '/config/creds.php';
 
 const BASE_URL = 'https://marketplace.philibertnet.com/api';

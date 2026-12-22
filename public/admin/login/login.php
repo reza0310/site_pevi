@@ -1,5 +1,7 @@
 <?php
+
 $ROOT = dirname(__DIR__, 3);
+
 require_once $ROOT.'/config/creds.php';
 require_once $ROOT.'/config/config.php';
 require_once $ROOT.'/includes/db.php';
@@ -31,7 +33,7 @@ if ($res == null || !password_verify($_POST["pass"], $res["hash"])) {
     if (isset($_SESSION["role"])) {
         unset($_SESSION["role"]);
     }
-    $_SESSION["role"] = $res[3];
+    $_SESSION["role"] = $res["role"];
     header("Location: /admin/hub"); // Automatically set exit code to 302 if exit code has not already been set
     exit;
 }

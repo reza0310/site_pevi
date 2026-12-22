@@ -9,35 +9,77 @@
 
         <div class="product-details">
             <div class="product-field">
-                <span class="product-field-label">State</span>
-                <span class="product-state" data-state="active"></span>
+                <span class="product-field-label">État</span>
+                <div class="product-field-value">
+                    <span class="product-state" data-state="active"></span>
+                    <button class="product-edit-btn product-edit-state-btn" type="button" aria-label="Modifier l'état" title="Modifier l'état">
+                        &#9998;
+                    </button>
+                </div>
             </div>
             <div class="product-field">
                 <span class="product-field-label">Stock</span>
-                <span class="product-stock"></span>
+                <div class="product-field-value">
+                    <span class="product-stock"></span>
+                    <button class="product-edit-btn product-edit-stock-btn" type="button" aria-label="Modifier le stock" title="Modifier le stock">
+                        &#9998;
+                    </button>
+                </div>
             </div>
             <div class="product-field">
-                <span class="product-field-label">Price</span>
-                <span class="product-price"></span>
+                <span class="product-field-label">Prix</span>
+                <div class="product-field-value">
+                    <span class="product-price"></span>
+                    <button class="product-edit-btn product-edit-price-btn" type="button" aria-label="Modifier le prix" title="Modifier le prix">
+                        &#9998;
+                    </button>
+                </div>
             </div>
         </div>
     </li>
 </template>
 
 <link rel="stylesheet" href="products.css">
-
 <script src="products.js" type="module"></script>
+
+<!-- Bandeaux de notification (succès / erreur) -->
+<div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
 <main>
     <fieldset class="product-filters">
-        <legend>Filters</legend>
-        <!-- Exemple de structure pour vos futurs filtres -->
+        <legend>Filtres</legend>
         <div class="filters-content">
-            TODO
+            <div class="filter-group">
+                <label for="filter-search">Rechercher</label>
+                <input type="search" id="filter-search" placeholder="Nom ou ID du produit…">
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-state">État</label>
+                <select id="filter-state">
+                    <option value="all">Tous</option>
+                    <option value="active">Actif</option>
+                    <option value="out-of-stock">Rupture de stock</option>
+                    <option value="discontinued">Arrêté</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filter-sort">Trier par</label>
+                <select id="filter-sort">
+                    <option value="title-asc">Nom (A → Z)</option>
+                    <option value="title-desc">Nom (Z → A)</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="stock-asc">Stock croissant</option>
+                    <option value="stock-desc">Stock décroissant</option>
+                </select>
+            </div>
         </div>
     </fieldset>
 
     <ul id="product-cards"></ul>
+    <p id="products-empty-msg" class="empty-message" hidden>Aucun produit ne correspond à vos filtres.</p>
 
     <div class="create-btn-container">
         <button id="product-create-btn" type="button" aria-label="Ajouter un produit" title="Ajouter un produit">
@@ -46,20 +88,110 @@
     </div>
 </main>
 
+<!-- <div id="popups-backdrop"></div> -->
+
 <div id="popups-container">
-    <div id="product-create-popup" class="popup-window">
-        <!-- TODO -->
+    <!-- Créer un produit -->
+    <div id="product-create-popup" class="popup-window" role="dialog" aria-modal="true" aria-labelledby="create-popup-title">
+        <form id="product-create-form" class="popup-form">
+            <h3 id="create-popup-title">Ajouter un produit</h3>
+            <label>
+                ID / Référence
+                <input type="text" name="id" required>
+            </label>
+            <label>
+                Nom du produit
+                <input type="text" name="title" required>
+            </label>
+            <label>
+                Prix (€)
+                <input type="number" name="price" step="0.01" min="0" required>
+            </label>
+            <label>
+                Stock initial
+                <input type="number" name="stock" step="1" min="0" value="0" required>
+            </label>
+            <label>
+                État
+                <select name="state">
+                    <option value="active">Actif</option>
+                    <option value="out-of-stock">Rupture de stock</option>
+                    <option value="discontinued">Arrêté</option>
+                </select>
+            </label>
+            <div class="popup-actions">
+                <button type="button" class="btn-secondary popup-cancel-btn">Annuler</button>
+                <input type="submit" id="product-add-confirm-btn" class="btn-primary" value="Ajouter">
+            </div>
+        </form>
     </div>
-    <div id="product-delete-popup" class="popup-window">
-        <!-- TODO -->
+
+    <!-- Supprimer un produit -->
+    <div id="product-delete-popup" class="popup-window" role="dialog" aria-modal="true" aria-labelledby="delete-popup-title">
+        <form id="product-delete-form" class="popup-form">
+            <h3 id="delete-popup-title">Supprimer le produit</h3>
+            <p class="popup-subtitle">
+                Voulez-vous vraiment supprimer <strong class="popup-product-name"></strong> ?
+            </p>
+            <div class="popup-actions">
+                <button type="button" class="btn-secondary popup-cancel-btn">Annuler</button>
+                <input type="submit" id="product-delete-confirm-btn" class="btn-danger" value="Supprimer">
+            </div>
+        </form>
     </div>
-    <div id="product-edit-price-popup" class="popup-window">
-        <!-- TODO -->
+
+    <!-- Modifier le prix -->
+    <div id="product-edit-price-popup" class="popup-window" role="dialog" aria-modal="true" aria-labelledby="price-popup-title">
+        <form id="product-edit-price-form" class="popup-form">
+            <h3 id="price-popup-title">Modifier le prix</h3>
+            <p class="popup-subtitle">Produit : <strong class="popup-product-name"></strong></p>
+            <label>
+                Nouveau prix (€)
+                <input type="number" name="price" step="0.01" min="0" required>
+            </label>
+            <div class="popup-actions">
+                <button type="button" class="btn-secondary popup-cancel-btn">Annuler</button>
+                <input type="submit" id="product-edit-price-confirm-btn" class="btn-primary" value="Enregistrer">
+            </div>
+        </form>
     </div>
-    <div id="product-edit-state-popup" class="popup-window">
-        <!-- TODO -->
+
+    <!-- Modifier l'état -->
+    <div id="product-edit-state-popup" class="popup-window" role="dialog" aria-modal="true" aria-labelledby="state-popup-title">
+        <form id="product-edit-state-form" class="popup-form">
+            <h3 id="state-popup-title">Modifier l'état</h3>
+            <p class="popup-subtitle">Produit : <strong class="popup-product-name"></strong></p>
+            <label>
+                Nouvel état
+                <select name="state" required>
+                    <option value="active">Actif</option>
+                    <option value="out-of-stock">Rupture de stock</option>
+                    <option value="discontinued">Arrêté</option>
+                </select>
+            </label>
+            <div class="popup-actions">
+                <button type="button" class="btn-secondary popup-cancel-btn">Annuler</button>
+                <input type="submit" id="product-edit-state-confirm-btn" class="btn-primary" value="Enregistrer">
+            </div>
+        </form>
     </div>
-    <div id="product-edit-stock-popup" class="popup-window">
-        <!-- TODO -->
+
+    <!-- Modifier le stock -->
+    <div id="product-edit-stock-popup" class="popup-window" role="dialog" aria-modal="true" aria-labelledby="stock-popup-title">
+        <form id="product-edit-stock-form" class="popup-form">
+            <h3 id="stock-popup-title">Modifier le stock</h3>
+            <p class="popup-subtitle">
+                Produit : <strong class="popup-product-name"></strong>
+                (actuel : <span class="popup-current-stock">0</span>)
+            </p>
+            <label>
+                Variation de stock (delta, ex: 5 ou -2)
+                <input type="number" name="delta" step="1" value="0" required>
+            </label>
+            <div class="popup-actions">
+                <button type="button" class="btn-secondary popup-cancel-btn">Annuler</button>
+                <input type="submit" id="product-edit-stock-confirm-btn" class="btn-primary" value="Appliquer">
+            </div>
+        </form>
     </div>
 </div>

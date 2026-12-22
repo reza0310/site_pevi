@@ -4,10 +4,13 @@
     --border-color: #e2e8f0;
     --text-main: #0f172a;
     --text-muted: #64748b;
-    --primary: var(--secondary-blue);
+    --primary: var(--secondary-blue, #2563eb);
     --primary-hover: color-mix(in srgb, var(--primary), #2255FF 40%);
     --danger: #ef4444;
+    --danger-hover: #dc2626;
     --danger-bg: #fef2f2;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
     --radius-md: 10px;
     --radius-sm: 6px;
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
@@ -20,6 +23,7 @@
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
     padding: 1rem 1.25rem 1.25rem;
+    margin-bottom: 1.5rem;
     box-shadow: var(--shadow-sm);
 }
 
@@ -32,12 +36,50 @@
     padding: 0 0.5rem;
 }
 
+.filters-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1 1 180px;
+}
+
+.filter-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--text-main);
+    background-color: var(--bg-page);
+}
+
 /* --- Grille des cartes produits --- */
 #product-cards {
     list-style: none;
+    padding: 0;
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1.25rem;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 2rem 1rem;
 }
 
 /* --- Carte produit --- */
@@ -67,6 +109,7 @@
 }
 
 .product-title {
+    margin: 0;
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--text-main);
@@ -122,6 +165,33 @@
     font-weight: 500;
 }
 
+.product-field-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.product-edit-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.product-edit-btn:hover {
+    background-color: #eff6ff;
+    color: var(--primary);
+}
+
 .product-stock,
 .product-price {
     font-weight: 600;
@@ -145,7 +215,6 @@
     color: #475569;
 }
 
-/* Couleurs dynamiques via data-state ou classe CSS */
 .product-state[data-state="active"],
 .product-state.active {
     background-color: #dcfce7;
@@ -168,7 +237,9 @@
 /* --- Bouton d'ajout flottant --- */
 .create-btn-container {
     width: 100%;
-    margin-top: 1em;
+    margin-top: 1.25rem;
+    display: flex;
+    justify-content: flex-end;
 }
 
 #product-create-btn {
@@ -185,7 +256,6 @@
     align-items: center;
     justify-content: center;
     transition: background-color 0.15s ease, transform 0.15s ease;
-    float: right;
 }
 
 #product-create-btn i {
@@ -204,25 +274,191 @@
 }
 
 /* --- Popups --- */
+#popups-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.45);
+    z-index: 98;
+}
 
 #popups-container {
+    display: none;
     z-index: 99;
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
+    inset: 0;
+    padding: 1rem;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+#popups-container.is-open {
+    display: flex;
 }
 
 .popup-window {
+    display: none;
+    pointer-events: auto;
     margin: 0;
-    padding: 2rem;
-    width: min(100%, 80em);
-    max-height: 100%;
-    background-color: white;
-    box-shadow: black 0 0 5px;
-    border: 1px solid var(--fg-color);
+    padding: 1.75rem 2rem;
+    width: min(100%, 460px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--bg-card);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+    border: 1px solid var(--fg-color, var(--border-color));
     border-radius: 1rem;
+}
+
+.popup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.popup-form h3 {
+    margin: 0;
+    color: var(--text-main);
+}
+
+.popup-subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.popup-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.popup-form input:not([type="submit"]),
+.popup-form select {
+    padding: 0.55rem 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: var(--bg-page);
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    appearance: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: #e2e8f0;
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: #cbd5e1;
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+/* --- Bandeaux de notification (Toasts en haut à droite) --- */
+#toast-container {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: min(380px, calc(100vw - 2rem));
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid transparent;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateX(16px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast-success {
+    border-left-color: var(--success);
+    background-color: var(--success-bg);
+    color: #166534;
+}
+
+.toast-error {
+    border-left-color: var(--danger);
+    background-color: var(--danger-bg);
+    color: #991b1b;
+}
+
+.toast-message {
+    flex: 1;
+    line-height: 1.35;
+}
+
+.toast-close {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.7;
+    padding: 0 0.15rem;
+}
+
+.toast-close:hover {
+    opacity: 1;
 }

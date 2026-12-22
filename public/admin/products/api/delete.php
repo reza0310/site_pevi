@@ -15,19 +15,14 @@ $product_manager = new ProductManager($db);
 
 $data = json_read();
 
-$id = $product_manager->create_product(
-    $id = $data['id'],
-    $price_unit = DEFAULT_MONETARY_UNIT,
-    $price_amount = $data['price'],
-    $stock = $data['stock'],
-);
+$result = $product_manager->delete_product($data['id']);
 
-if ($id === null) {
-    json_error("Failed to create new database entry");
+if (!$result) {
+    json_error("Failed to update database entry");
 }
 
 json_reply([
-    "id" => $id,
+    "id" => $data['id'],
 ], 200);
 
 ?>

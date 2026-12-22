@@ -15,14 +15,20 @@ $product_manager = new ProductManager($db);
 
 $data = json_read();
 
-$result = $product_manager->delete_product($data['id']);
+$result = $product_manager->update_product_stock(
+    $product_id = $data['id'],
+    $delta = $data['delta'],
+);
 
 if (!$result) {
     json_error("Failed to update database entry");
 }
 
+$new_stock = $product_manager->get_product_stock($data['id']);
+
 json_reply([
-    "id" => $id,
+    "id" => $data['id'],
+    "stock" => $new_stock,
 ], 200);
 
 ?>

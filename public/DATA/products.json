@@ -1,0 +1,13 @@
+{
+    "products": [
+        {
+            "title": "Elementalis",
+            "sku": "003",
+            "category": "jeu",
+            "slug": "ezfrjfkjfdod",
+            "short_desc": "aaaa avec pas bcp de a",
+            "price": 1550,
+            "main_pic": "elementalis_0.jpg"
+        }
+    ]
+}
