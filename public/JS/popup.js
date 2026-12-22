@@ -19,4 +19,8 @@ export class Popup {
         this.backdrop_elem.style.display = "none";
         this.scroll_elem.style.overflow = "";
     }
+
+    get_root() {
+        return this.popup_elem;
+    }
 }
