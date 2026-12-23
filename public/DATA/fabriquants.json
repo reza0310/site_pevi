@@ -1,0 +1,9 @@
+{
+    "pays": {"France": "🇫🇷", "Danemark": "🇩🇰"},
+    "fabriquants": {
+        "PEVI": {"pays": "France", "url": "/"},
+        "PrintEurope": {"pays": "France", "url": "https://www.printeurope.fr/"},
+        "BureauVallée": {"pays": "France", "url": "https://www.bureau-vallee.fr/"},
+        "LimePack": {"pays": "Danemark", "url": "https://www.limepack.fr/"}
+    }
+}

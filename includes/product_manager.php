@@ -20,7 +20,7 @@ class ProductManager
         string $price_unit,
         int $price_amount,
         int $stock,
-        int $state,
+        string $state,
     ): int | null {
         if (!in_array($price_unit, MONETARY_UNITS, true)) {
             throw new InvalidArgumentException("Unité monétaire invalide : {$price_unit}");

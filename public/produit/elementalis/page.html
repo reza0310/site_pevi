@@ -1,6 +1,6 @@
 <main>
-<h1 id="title">Elementalis</h1>
-    <div class="gallery">
+<h1 id="title"></h1>
+    <div class="gallery" id="gallery">
         <img id="pic1" src="/" alt="Photo 1" width="200">
         <img id="pic2" src="/" alt="Photo 2" width="200">
         <img id="pic3" src="/" alt="Photo 3" width="200">
@@ -11,63 +11,69 @@
         <tr>
             <td>
                 <h2>Informations sur le produit</h2>
-                <p><strong>Auteur :</strong> Geoffroy "reza0310" Du Mosé Houël Du Prey De La Ruffinière</p>
-                <p><strong>Illustratrice :</strong> Louise Chamussy</p>
-                <p><strong>Nombre de joueurs :</strong> 2 à 4 et plus</p>
-                <p><strong>Durée :</strong> 15 à 30 minutes</p>
-                <p><strong>Type de jeu :</strong> simple, rapide et tous publiques</p>
-                <p><strong>Aspect principal :</strong> social</p>
-                <p><strong>Date de mise en vente :</strong> 08/11/2026</p>
-                <p><strong>Notice en pdf :</strong> <a href="/produit/elementalis/notice.pdf" target="_blank" rel="noopener noreferrer">cliquez ici</a></p>
+                <p><strong>Auteur :</strong> <span id="authors"></span></p>
+                <p><strong>Illustratrice :</strong> <span id="illustrators"></span></p>
+                <p><strong>Nombre de joueurs :</strong> <span id="players"></span></p>
+                <p><strong>Durée :</strong> <span id="play-time"></span></p>
+                <p><strong>Type de jeu :</strong> <span id="tags"></span></p>
+                <p><strong>Aspect principal :</strong> <span id="aspect"></span></p>
+                <p><strong>Date de mise en vente :</strong> <span id="date"></span></p>
+                <p><strong>Notice en pdf :</strong> <a href="notice.pdf" target="_blank" rel="noopener noreferrer">cliquez ici</a></p>
             </td>
             <td>
                 <h2>Roue du prix</h2>
-                <a href="/blog/articles/1/"><img src="/IMAGES/roue_elementalis.png" alt="La roue des prix"/></a>
+                <a href="/blog/articles/1/"><img src="roue.png" alt="La roue des prix"/></a>
             </td>
         </tr>
         <tr>
             <td>
                 <h2>Description du produit</h2>
-                <p>Annoncez vos coups, lancez vos sorts, affrontez-vous et découvrez la vérité !</p>
-                <p>Dans ce jeu de bluff inspiré du pierre, feuille, ciseaux, annoncer vos coups en avance vous rend plus vulnérable mais... gagnez malgré tout et vous en serez fortement récompensé !</p>
-                <p>Entre bluff et réflexion, la meilleure des stratégie dans ce jeu reste le simple fait de connaître ses adversaires mieux qu'ils ne le pensent.</p>
-                <p>Expérimenté ? Les trois options de jeu fournies vous permettent d'en changer quelques règles afin de le rendre toujours plus palpitant, un poil plus complexe et surtout d'augmenter drastiquement la réjouabilité !</p>
-                <p>Cette boîte contient le matériel pour 4 joueurs : 44 cartes + 1 notice.</p>
+                <p id="desc"></p>
             </td>
             <td>
                 <h2>Fabriquants</h2>
-                <strong><u>Boîtes :</u></strong> <a href="https://www.printeurope.fr/" target="_blank" rel="noopener noreferrer">PrintEurope (🇫🇷)</a><br>
-                <strong><u>Cartes :</u></strong> <a href="https://www.printeurope.fr/" target="_blank" rel="noopener noreferrer">PrintEurope (🇫🇷)</a><br>
-                <strong><u>Notices :</u></strong> <a href="https://www.bureau-vallee.fr/" target="_blank" rel="noopener noreferrer">BureauVallée (🇫🇷)</a> & <a href="/" target="_blank" rel="noopener noreferrer">PEVI (🇫🇷)</a><br>
+                <div id="makers"></div>
             </td>
         </tr>
         </table>
         <br>
-        <h2 id="prix" style="margin-top: 1rem;">-99€</h2>
-        <button class="btn" onclick="addToCart(3770044154003)">Ajouter au panier</button>
+        <h2 id="prix" style="margin-top: 1rem;"></h2>
+        <button class="btn" id="add-to-cart">Ajouter au panier</button>
     </div>
 </main>
 <script>
-    async function loadRemoteData() {
-        try {
-            const response = await fetch("/DATA/3770044154003.json");
-            if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
-            }
-            const data = await response.json();
+const productUrl = "/DATA/produits/003.json";
+const productId = Number(productUrl.match(/(\d+)\.json$/)[1]);
+const $ = id => document.getElementById(id);
 
-            document.getElementById("title").innerHTML = data["name"];
-            document.getElementById("pic1").src = "/IMAGES/" + data["sub_pics"][0];
-            document.getElementById("pic2").src = "/IMAGES/" + data["sub_pics"][1];
-            document.getElementById("pic3").src = "/IMAGES/" + data["sub_pics"][2];
-            document.getElementById("prix").innerHTML = data["price"] / 100 + "€";
+Promise.all([
+    fetch(productUrl).then(response => response.json()),
+    fetch("/DATA/fabriquants.json").then(response => response.json())
+]).then(([product, reference]) => {
 
-        } catch (error) {
-            // Handle any errors (e.g., network failure, bad URL)
-            console.error('Failed to load JSON:', error);
-        }
-    }
+    $("title").textContent = product.title;
+    $("authors").textContent = product.authors.join(", ");
+    $("illustrators").textContent = product.illustrators.join(", ");
+    const players = product.players_count;
+    $("players").textContent = `${players.min} à ${players.max}${players.extensible ? " et plus" : ""}${players.recommended != null ? ` (conseillé : ${players.recommended})` : ""}`;
+    $("play-time").textContent = `${product.play_time.min} à ${product.play_time.max} minutes`;
+    $("tags").textContent = product.tags.join(", ");
+    $("aspect").textContent = product.aspect;
+    $("date").textContent = product.date;
+    $("desc").innerHTML = product.desc.replace(/\\n|\r?\n/g, "<br>");
+    $("prix").textContent = (product.price / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 
-    // Run the function when the script loads
-    loadRemoteData();
+    product.sub_pics.forEach((picture, index) => {
+        $("pic" + (index + 1)).src = `/IMAGES/${picture}`;
+    });
+
+    $("makers").innerHTML = Object.entries(product.fabriquants).map(([category, names]) =>
+        `<strong><u>${category[0].toUpperCase()}${category.slice(1)} :</u></strong> ${names.map(name => {
+            const maker = reference.fabriquants[name];
+            return `<a href="${maker.url}" target="_blank" rel="noopener noreferrer">${name} (${reference.pays[maker.pays]})</a>`;
+        }).join(" & ")}<br>`
+    ).join("");
+
+    $("add-to-cart").addEventListener("click", () => addToCart(productId));
+});
 </script>

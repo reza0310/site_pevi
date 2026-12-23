@@ -308,7 +308,6 @@ th {
 }
 
 .product-card img {
-    height: auto;
     border-radius: 1rem;
     border: 2px solid white;
 }

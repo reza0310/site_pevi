@@ -100,11 +100,7 @@
                 <input type="text" name="id" required>
             </label>
             <label>
-                Nom du produit
-                <input type="text" name="title" required>
-            </label>
-            <label>
-                Prix (€)
+                Prix (centimes d'€)
                 <input type="number" name="price" step="0.01" min="0" required>
             </label>
             <label>
@@ -121,7 +117,7 @@
             </label>
             <div class="popup-actions">
                 <button type="button" class="btn-secondary popup-cancel-btn">Annuler</button>
-                <input type="submit" id="product-add-confirm-btn" class="btn-primary" value="Ajouter">
+                <button type="submit" id="product-add-confirm-btn" class="btn-primary">Créer</button>
             </div>
         </form>
     </div>
@@ -135,7 +131,7 @@
             </p>
             <div class="popup-actions">
                 <button type="button" class="btn-secondary popup-cancel-btn">Annuler</button>
-                <input type="submit" id="product-delete-confirm-btn" class="btn-danger" value="Supprimer">
+                <button type="submit" id="product-delete-confirm-btn" class="btn-danger">Supprimer</button>
             </div>
         </form>
     </div>
@@ -146,12 +142,12 @@
             <h3 id="price-popup-title">Modifier le prix</h3>
             <p class="popup-subtitle">Produit : <strong class="popup-product-name"></strong></p>
             <label>
-                Nouveau prix (€)
+                Nouveau prix (centimes d'€)
                 <input type="number" name="price" step="0.01" min="0" required>
             </label>
             <div class="popup-actions">
                 <button type="button" class="btn-secondary popup-cancel-btn">Annuler</button>
-                <input type="submit" id="product-edit-price-confirm-btn" class="btn-primary" value="Enregistrer">
+                <button type="submit" id="product-edit-price-confirm-btn" class="btn-primary">Confirmer</button>
             </div>
         </form>
     </div>
@@ -171,7 +167,7 @@
             </label>
             <div class="popup-actions">
                 <button type="button" class="btn-secondary popup-cancel-btn">Annuler</button>
-                <input type="submit" id="product-edit-state-confirm-btn" class="btn-primary" value="Enregistrer">
+                <button type="submit" id="product-edit-state-confirm-btn" class="btn-primary">Confirmer</button>
             </div>
         </form>
     </div>
@@ -190,7 +186,7 @@
             </label>
             <div class="popup-actions">
                 <button type="button" class="btn-secondary popup-cancel-btn">Annuler</button>
-                <input type="submit" id="product-edit-stock-confirm-btn" class="btn-primary" value="Appliquer">
+                <button type="submit" id="product-edit-stock-confirm-btn" class="btn-primary">Confirmer</button>
             </div>
         </form>
     </div>

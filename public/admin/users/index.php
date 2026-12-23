@@ -1,5 +1,7 @@
 <?php
+
 $ROOT = dirname(__DIR__, 3);
+
 require_once $ROOT.'/includes/db.php';
 require_once $ROOT.'/includes/utils.php';
 require_once $ROOT.'/config/config.php';

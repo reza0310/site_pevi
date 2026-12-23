@@ -8,7 +8,7 @@ require_once $ROOT.'/includes/db.php';
 require_once $ROOT.'/includes/utils.php';
 require_once $ROOT.'/includes/product_manager.php';
 
-check_authorization([Roles::ADMIN]);
+check_authorization([Roles::ADMIN, Roles::MOD, Roles::VIEW]);
 
 $db = new Database(DB_HOST, DB_NAME, DB_USER, DB_PASS);
 $product_manager = new ProductManager($db);

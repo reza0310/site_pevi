@@ -1,0 +1,30 @@
+{
+    "title": "Elementalis",
+    "ean": 3770044154003,
+    "price": 1550,
+    "main_pic": "elementalis_0.jpg",
+    "sub_pics": ["elementalis_1.jpg", "elementalis_2.jpg", "elementalis_3.jpg"],
+    "authors": ["Geoffroy \"reza0310\" Du Mosé Houël Du Prey De La Ruffinière"],
+    "illustrators": ["Louise Chamussy"],
+    "players_count": {
+        "min": 2,
+        "max": 4,
+        "recommended": 3,
+        "extensible": true
+    },
+    "play_time": {
+        "min": 15,
+        "max": 30
+    },
+    "tags": ["simple", "rapide", "tous publics", "familial"],
+    "age": 14,
+    "aspect": "social",
+    "date": "08/11/2026",
+    "licence": "",
+    "desc": "Annoncez vos coups, lancez vos sorts, affrontez-vous et découvrez la vérité !\nDans ce jeu de bluff inspiré du pierre, feuille, ciseaux, annoncer vos coups en avance vous rend plus vulnérable mais... gagnez malgré tout et vous en serez fortement récompensé !\nEntre bluff et réflexion, la meilleure des stratégie dans ce jeu reste le simple fait de connaître ses adversaires mieux qu'ils ne le pensent.\nExpérimenté ? Les trois options de jeu fournies vous permettent d'en changer quelques règles afin de le rendre toujours plus palpitant, un poil plus complexe et surtout d'augmenter drastiquement la réjouabilité !\n\nCette boîte contient le matériel pour 4 joueurs : 44 cartes + 1 notice.",
+    "fabriquants": {
+        "boîtes": ["PrintEurope"],
+        "cartes": ["PrintEurope"],
+        "notices": ["BureauVallée", "PEVI"]
+    }
+}

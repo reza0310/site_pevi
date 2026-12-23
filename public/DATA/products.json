@@ -4,10 +4,19 @@
             "title": "Elementalis",
             "sku": "003",
             "category": "jeu",
-            "slug": "ezfrjfkjfdod",
-            "short_desc": "aaaa avec pas bcp de a",
+            "slug": "/produit/elementalis",
+            "short_desc": "Annoncez vos coups, lancez vos sorts, affrontez-vous et découvrez la vérité dans ce jeu de bluff inspiré de pierre feuille ciseaux !",
             "price": 1550,
             "main_pic": "elementalis_0.jpg"
+        },
+        {
+            "title": "Piste de dés en bois de récupération",
+            "sku": "041",
+            "category": "accessoire",
+            "slug": "/produit/piste_de_des",
+            "short_desc": "Nous faisons des jeux en bois mais que faire des chutes ?",
+            "price": 2000,
+            "main_pic": ""
         }
     ]
 }

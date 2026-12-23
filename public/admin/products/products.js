@@ -127,7 +127,7 @@ class ProductCard {
 
     render() {
         const state = this.product.state ?? "active";
-        this.title_elem.textContent = this.product.id;
+        this.title_elem.textContent = String(this.product.id).padStart(3, '0');
         this.state_elem.dataset.state = state;
         this.state_elem.textContent = STATE_LABELS[state] ?? state;
         this.stock_elem.textContent = this.product.stock ?? 0;
@@ -182,7 +182,7 @@ class BaseProductPopup extends Popup {
     set_product_name(product) {
         const nameElem = this.get_root().querySelector(".popup-product-name");
         if (nameElem) {
-            nameElem.textContent = product.title ?? product.name ?? product.id;
+            nameElem.textContent = product.title ?? product.name ?? String(product.id).padStart(3, '0');
         }
     }
 }
@@ -197,8 +197,7 @@ class ProductCreatePopup extends BaseProductPopup {
         const formData = new FormData(this.form_elem);
         const payload = {
             id: formData.get("id").trim(),
-            title: formData.get("title").trim(),
-            price: Number(formData.get("price")) * 100,
+            price: Number(formData.get("price")),
             stock: Number(formData.get("stock")),
             state: formData.get("state"),
         };
@@ -262,7 +261,7 @@ class ProductEditPricePopup extends BaseProductPopup {
         try {
             const r = await json_request(BASE_API_URL + "/edit_price.php", {
                 id: this.product.id,
-                price: price * 100,
+                price: price,
             });
             const err = await reply_get_error_message(r);
             if (err !== null) {
